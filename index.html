@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catequesis Familiar · Parroquia Santuario San Martín de Porres</title>
+    <meta name="description" content="Catequesis Familiar de la Parroquia Santuario San Martín de Porres. Domingos de 9:30 AM a 12:00 PM. Preparación en familia para la Primera Comunión.">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Tipografías cálidas y legibles: Lora (editorial) y Nunito (familiar) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Iconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'system-ui', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        catefa: {
+                            50:  '#F2F8FD',
+                            100: '#E3F0FB',
+                            200: '#C4E0F6',
+                            300: '#91C8EE',
+                            400: '#4FA6E0',
+                            500: '#1D84C7',
+                            600: '#106AA8',
+                            700: '#0E5588',
+                            800: '#104670',
+                            900: '#123A5C',
+                            950: '#0B243B'
+                        },
+                        pearl: {
+                            50:  '#FAFBFD',
+                            100: '#F4F6F9',
+                            200: '#EAEFF5'
+                        },
+                        honey: {
+                            50:  '#FFFBEB',
+                            100: '#FEF3C7',
+                            200: '#FDE68A',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 35px -10px rgba(18, 58, 92, 0.08)',
+                        'card-hover': '0 18px 40px -12px rgba(16, 106, 168, 0.14)',
+                        'float': '0 22px 50px -15px rgba(18, 58, 92, 0.14)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Ajustes visuales y animaciones suaves */
+        body {
+            overflow-x: hidden;
+        }
+
+        .clean-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .clean-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .clean-scroll::-webkit-scrollbar-thumb {
+            background-color: #CBD5E1;
+            border-radius: 9999px;
+        }
+
+        .faq-chevron {
+            transition: transform 0.25s ease;
+        }
+        .faq-open .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Animaciones del reproductor de música católica familiar */
+        @keyframes eqDance {
+            0%, 100% { height: 24%; }
+            50% { height: 100%; }
+        }
+        .eq-bar {
+            animation: eqDance 0.9s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.34s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.12s; }
+        .eq-paused .eq-bar {
+            animation-play-state: paused;
+            height: 28%;
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-vinyl {
+            animation: slowSpin 16s linear infinite;
+        }
+        .spin-paused {
+            animation-play-state: paused;
+        }
+
+        /* Controles deslizantes del reproductor */
+        .music-range {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        .music-range::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.28);
+        }
+        .music-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 9999px;
+            background: #FEF3C7;
+            border: 2px solid #FFFFFF;
+            margin-top: -5px;
+            box-shadow: 0 2px 6px rgba(11, 36, 59, 0.25);
+        }
+        .music-range::-moz-range-track {
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.28);
+        }
+        .music-range::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 9999px;
+            background: #FEF3C7;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(11, 36, 59, 0.25);
+        }
+    </style>
+</head>
+
+<body class="bg-white text-slate-700 font-sans antialiased selection:bg-catefa-100 selection:text-catefa-900">
+
+    <!-- BARRA INFORMATIVA SUPERIOR -->
+    <div class="bg-catefa-900 text-catefa-100 text-xs py-2.5 border-b border-catefa-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                    <i class="fa-regular fa-clock text-honey-400"></i>
+                    Domingos · 9:30 AM – 12:00 PM
+                </span>
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-catefa-200">
+                    <i class="fa-solid fa-location-dot text-honey-400"></i>
+                    Av. Juan XXIII 309, San Martín de Porres
+                </span>
+            </div>
+            <a href="https://wa.me/51904312189?text=Hola%20Sra.%20Nancy,%20deseo%20informaci%C3%B3n%20sobre%20las%20inscripciones%20de%20Catequesis%20Familiar."
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 font-bold text-white hover:text-honey-200 transition-colors">
+                <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                Secretaría Sra. Nancy: 904 312 189
+            </a>
+        </div>
+    </div>
+
+    <!-- ENCABEZADO Y NAVEGACIÓN -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/70 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+
+                <!-- Identidad Parroquial (logo.png sobre fondo 100% transparente) -->
+                <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-14 h-14 bg-transparent flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+                        <img src="logo.png"
+                             alt="Logo Parroquia Santuario San Martín de Porres"
+                             class="w-full h-full object-contain bg-transparent"
+                             style="background: transparent;"
+                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <span class="hidden w-12 h-12 bg-transparent text-catefa-700 items-center justify-center text-2xl">
+                            <i class="fa-solid fa-church"></i>
+                        </span>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.16em] text-catefa-600">Parroquia Santuario</span>
+                        <span class="block text-base sm:text-lg font-bold font-serif text-catefa-900">San Martín de Porres</span>
+                    </div>
+                </a>
+
+                <!-- Menú de Escritorio -->
+                <nav class="hidden xl:flex items-center gap-1 text-sm font-bold text-slate-600" aria-label="Navegación principal">
+                    <a href="#catequesis" class="px-3 py-2 rounded-xl hover:text-catefa-700 hover:bg-catefa-50 transition-colors">Catequesis</a>
+                    <a href="#sacramento" class="px-3 py-2 rounded-xl hover:text-catefa-700 hover:bg-catefa-50 transition-colors">El Sacramento</a>
+                    <a href="#inscripciones" class="px-3 py-2 rounded-xl hover:text-catefa-700 hover:bg-catefa-50 transition-colors">Inscripciones</a>
+                    <a href="#guia-ia" class="px-3 py-2 rounded-xl text-catefa-700 bg-catefa-50/80 hover:bg-catefa-100 transition-colors inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles text-honey-500 text-xs"></i> Guía IA
+                    </a>
+                    <a href="#oraciones" class="px-3 py-2 rounded-xl hover:text-catefa-700 hover:bg-catefa-50 transition-colors">Oraciones</a>
+                    <a href="#galeria" class="px-3 py-2 rounded-xl hover:text-catefa-700 hover:bg-catefa-50 transition-colors">Galería</a>
+                    <a href="#musica" class="px-3 py-2 rounded-xl hover:text-catefa-700 hover:bg-catefa-50 transition-colors">Música</a>
+                    <a href="#contacto" class="px-3 py-2 rounded-xl hover:text-catefa-700 hover:bg-catefa-50 transition-colors">Ubicación</a>
+                </nav>
+
+                <!-- Botón WhatsApp + Menú Móvil -->
+                <div class="flex items-center gap-2.5">
+                    <a href="https://wa.me/51904312189?text=Hola%20Sra.%20Nancy,%20quisiera%20inscribir%20a%20mi%20hijo/a%20en%20la%20Catequesis%20Familiar."
+                       target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-2.5 rounded-2xl shadow-sm transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Inscribirme</span>
+                    </a>
+
+                    <button type="button"
+                            onclick="toggleMobileMenu()"
+                            aria-label="Abrir menú de navegación"
+                            class="xl:hidden w-11 h-11 rounded-2xl bg-pearl-100 hover:bg-catefa-50 text-catefa-900 flex items-center justify-center transition-colors">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-200/80 shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 gap-2 text-sm font-bold text-slate-700">
+                <a href="#catequesis" onclick="closeMobileMenu()" class="p-3 rounded-xl hover:bg-catefa-50 hover:text-catefa-700">Catequesis</a>
+                <a href="#sacramento" onclick="closeMobileMenu()" class="p-3 rounded-xl hover:bg-catefa-50 hover:text-catefa-700">El Sacramento</a>
+                <a href="#inscripciones" onclick="closeMobileMenu()" class="p-3 rounded-xl hover:bg-catefa-50 hover:text-catefa-700">Inscripciones</a>
+                <a href="#guia-ia" onclick="closeMobileMenu()" class="p-3 rounded-xl bg-catefa-50 text-catefa-700">Guía IA Católica</a>
+                <a href="#oraciones" onclick="closeMobileMenu()" class="p-3 rounded-xl hover:bg-catefa-50 hover:text-catefa-700">Oraciones</a>
+                <a href="#galeria" onclick="closeMobileMenu()" class="p-3 rounded-xl hover:bg-catefa-50 hover:text-catefa-700">Galería</a>
+                <a href="#musica" onclick="closeMobileMenu()" class="p-3 rounded-xl hover:bg-catefa-50 hover:text-catefa-700">Música Católica</a>
+                <a href="#contacto" onclick="closeMobileMenu()" class="p-3 rounded-xl hover:bg-catefa-50 hover:text-catefa-700">Ubicación</a>
+                <a href="https://wa.me/51904312189?text=Hola%20Sra.%20Nancy,%20deseo%20informaci%C3%B3n%20sobre%20la%20Catequesis%20Familiar."
+                   target="_blank" rel="noopener noreferrer"
+                   class="col-span-2 mt-1 flex items-center justify-center gap-2 bg-emerald-600 text-white py-3 rounded-2xl">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Escribir a la Sra. Nancy (904 312 189)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN 1: PORTADA DE BIENVENIDA (HERO) -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-pearl-50 via-white to-white pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <!-- Acentos de luz muy sutiles -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-catefa-100/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-honey-100/40 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Columna de Mensaje Principal -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-catefa-50 border border-catefa-200/70 text-catefa-700 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-honey-500"></span>
+                        Catequesis Familiar · Santuario San Martín de Porres
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold font-serif text-catefa-950 leading-[1.15]">
+                        Caminando juntos en la fe, <span class="text-catefa-600">padres e hijos</span> hacia Jesús
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                        Un espacio acogedor donde toda la familia crece en amistad con Cristo, descubre la alegría del Evangelio y se prepara con amor para la <strong>Primera Confesión</strong> y la <strong>Primera Comunión</strong>.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#inscripciones"
+                           class="inline-flex items-center justify-center gap-2 bg-catefa-600 hover:bg-catefa-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-md shadow-catefa-600/20 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-heart text-honey-200"></i>
+                            Cómo inscribirnos
+                        </a>
+                        <a href="#sacramento"
+                           class="inline-flex items-center justify-center gap-2 bg-white hover:bg-pearl-100 text-catefa-800 border border-slate-200/90 font-bold px-6 py-3.5 rounded-2xl shadow-sm transition-all">
+                            <i class="fa-solid fa-book-bible text-catefa-500"></i>
+                            Conocer el Sacramento
+                        </a>
+                    </div>
+
+                    <!-- Mini-resumen confiable (3 datos clave, sin duplicados) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-200/80">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-catefa-50 text-catefa-600 flex items-center justify-center text-sm shrink-0 mt-0.5">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] uppercase font-extrabold tracking-wider text-slate-400">Jornada Dominical</span>
+                                <span class="text-sm font-bold text-slate-800">9:30 AM – 12:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-honey-50 text-honey-600 flex items-center justify-center text-sm shrink-0 mt-0.5">
+                                <i class="fa-solid fa-church"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] uppercase font-extrabold tracking-wider text-slate-400">Misa Familiar</span>
+                                <span class="text-sm font-bold text-slate-800">11:00 AM – 12:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-catefa-50 text-catefa-600 flex items-center justify-center text-sm shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] uppercase font-extrabold tracking-wider text-slate-400">Lugar</span>
+                                <span class="text-sm font-bold text-slate-800">Av. Juan XXIII 309</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Fotográfica de Portada (portada.jpg con ilustración cálida de respaldo) -->
+                <div class="lg:col-span-6">
+                    <div class="relative bg-white p-3 rounded-[2.25rem] border border-slate-200/80 shadow-float">
+                        <div class="aspect-[4/3] rounded-[1.75rem] overflow-hidden bg-gradient-to-br from-catefa-50 via-white to-honey-50 relative">
+                            <img src="portada.jpg"
+                                 alt="Familias reunidas en la Catequesis Familiar de la Parroquia Santuario San Martín de Porres"
+                                 class="w-full h-full object-cover"
+                                 onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+
+                            <!-- Ilustración familiar de respaldo si aún no se sube portada.jpg -->
+                            <div class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-catefa-50 via-white to-honey-50">
+                                <svg viewBox="0 0 320 220" class="w-full max-w-[270px] h-auto mb-3" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <circle cx="160" cy="112" r="88" fill="#E3F0FB"/>
+                                    <circle cx="238" cy="54" r="20" fill="#FEF3C7"/>
+                                    <!-- Templo al fondo -->
+                                    <path d="M108 158V96L160 56L212 96V158H108Z" fill="#FFFFFF" stroke="#106AA8" stroke-width="4" stroke-linejoin="round"/>
+                                    <path d="M160 28V52M150 38H170" stroke="#D97706" stroke-width="4.5" stroke-linecap="round"/>
+                                    <circle cx="160" cy="84" r="9" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+                                    <path d="M145 158V124C145 115.7 151.7 109 160 109C168.3 109 175 115.7 175 124V158" fill="#C4E0F6" stroke="#106AA8" stroke-width="3.5"/>
+                                    <!-- Familia al frente -->
+                                    <circle cx="96" cy="128" r="14" fill="#1D84C7"/>
+                                    <path d="M74 176C74 160 84 150 96 150C108 150 118 160 118 176" fill="#0E5588"/>
+                                    <circle cx="224" cy="128" r="14" fill="#1D84C7"/>
+                                    <path d="M202 176C202 160 212 150 224 150C236 150 246 160 246 176" fill="#0E5588"/>
+                                    <circle cx="160" cy="138" r="12" fill="#F59E0B"/>
+                                    <path d="M142 176C142 163 150 156 160 156C170 156 178 163 178 176" fill="#D97706"/>
+                                </svg>
+                                <span class="text-xs font-extrabold uppercase tracking-[0.16em] text-catefa-700">Parroquia Santuario San Martín de Porres</span>
+                                <span class="text-sm font-serif text-slate-600 mt-1">Encuentros dominicales de padres e hijos</span>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta flotante de horario -->
+                        <div class="mt-3 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 sm:right-6 bg-white/95 backdrop-blur rounded-2xl p-4 border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-honey-100 text-honey-600 flex items-center justify-center text-base shrink-0">
+                                    <i class="fa-solid fa-sun"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-extrabold uppercase tracking-wider text-catefa-600">Todos los Domingos</p>
+                                    <p class="text-sm font-bold text-slate-800">Catequesis 9:30 AM · Misa 11:00 AM</p>
+                                </div>
+                            </div>
+                            <a href="#contacto" class="text-xs font-extrabold text-catefa-600 hover:text-catefa-800 inline-flex items-center gap-1">
+                                Ver mapa <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: ¿QUÉ ES LA CATEQUESIS FAMILIAR? + CÓMO VIVIMOS EL DOMINGO + TEMARIO -->
+    <section id="catequesis" class="py-20 sm:py-24 bg-pearl-50 border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-1.5 text-catefa-600 font-extrabold text-xs tracking-[0.16em] uppercase mb-3">
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                    Nuestra Misión Pastoral
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-catefa-900">¿Qué es la Catequesis Familiar?</h2>
+                <p class="text-slate-600 mt-3 text-base leading-relaxed">
+                    Es un camino de fe compartido donde los padres son los primeros educadores espirituales de sus hijos. No solo dejamos a los niños en clase: papá, mamá y catequistas formamos una comunidad viva que ora, aprende y celebra junta.
+                </p>
+            </div>
+
+            <!-- 3 Pilares -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/70 shadow-soft hover:shadow-card-hover transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-catefa-50 text-catefa-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-people-roof"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-serif text-catefa-900 mb-2">Padres e Hijos Juntos</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Mientras los niños aprenden con dinámicas, cantos y relatos bíblicos, los padres participan simultáneamente en encuentros cálidos de formación y diálogo familiar.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/70 shadow-soft hover:shadow-card-hover transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-honey-50 text-honey-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-house-chimney-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-serif text-catefa-900 mb-2">Fe Viva en el Hogar</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Cada semana las familias reciben una breve guía práctica para conversar en casa, bendecir la mesa y compartir un momento sencillo de oración antes de descansar.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/70 shadow-soft hover:shadow-card-hover transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-catefa-50 text-catefa-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-hands-holding-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-serif text-catefa-900 mb-2">Comunidad y Eucaristía</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Culminamos cada mañana participando en la Santa Misa familiar en nuestro Santuario, aprendiendo a amar el domingo como el día del Señor y de la familia.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cómo vivimos un Domingo + Temario 1er y 2do Año -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Línea de tiempo dominical -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/70 shadow-soft">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-catefa-600">Jornada Dominical</span>
+                    <h3 class="text-2xl font-bold font-serif text-catefa-900 mt-1 mb-6">Así vivimos cada domingo</h3>
+
+                    <ol class="relative border-l-2 border-catefa-200 ml-3 space-y-6">
+                        <li class="pl-6 relative">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-catefa-600 ring-4 ring-catefa-50"></span>
+                            <span class="text-xs font-extrabold uppercase text-catefa-600">9:30 AM · Acogida y Oración</span>
+                            <h4 class="font-bold text-slate-800 mt-0.5">Bienvenida en el Santuario</h4>
+                            <p class="text-sm text-slate-600 mt-1">Nos saludamos con alegría, cantamos juntos y ponemos la mañana en manos de Jesús y de San Martín de Porres.</p>
+                        </li>
+                        <li class="pl-6 relative">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-catefa-500 ring-4 ring-catefa-50"></span>
+                            <span class="text-xs font-extrabold uppercase text-catefa-600">9:45 AM – 11:00 AM · Encuentros</span>
+                            <h4 class="font-bold text-slate-800 mt-0.5">Catequesis de Niños y Padres</h4>
+                            <p class="text-sm text-slate-600 mt-1">Los niños trabajan su tema con actividades creativas y los papás profundizan el mismo mensaje para vivirlo en casa.</p>
+                        </li>
+                        <li class="pl-6 relative">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-honey-500 ring-4 ring-honey-50"></span>
+                            <span class="text-xs font-extrabold uppercase text-honey-600">11:00 AM – 12:00 PM · Celebración</span>
+                            <h4 class="font-bold text-slate-800 mt-0.5">Santa Misa Familiar</h4>
+                            <p class="text-sm text-slate-600 mt-1">Toda la familia participa unida en la Eucaristía dominical, escuchando la Palabra y dando gracias a Dios.</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Pestañas del Temario (1.er Año y 2.º Año) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/70 shadow-soft">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-catefa-600">Proceso de 2 Años</span>
+                            <h3 class="text-2xl font-bold font-serif text-catefa-900 mt-1">Etapas de Formación</h3>
+                        </div>
+                        <div class="inline-flex bg-pearl-100 p-1 rounded-2xl border border-slate-200/70">
+                            <button type="button" id="tab-btn-1" onclick="switchYearTab(1)"
+                                    class="px-4 py-2 rounded-xl text-sm font-bold bg-catefa-600 text-white shadow-sm transition-all">
+                                1.er Año
+                            </button>
+                            <button type="button" id="tab-btn-2" onclick="switchYearTab(2)"
+                                    class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-catefa-700 transition-all">
+                                2.º Año
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Contenido 1er Año -->
+                    <div id="tab-panel-1" class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-catefa-50/70 border border-catefa-100">
+                            <h4 class="font-bold text-catefa-900 text-base">Etapa de Iniciación: Descubriendo el Amor de Dios</h4>
+                            <p class="text-sm text-slate-600 mt-1">Sentamos bases alegres y firmes sobre Dios Padre Creador, la amistad con Jesús y la vida en comunidad.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+                            <div class="p-4 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                                <span class="font-extrabold text-catefa-700 block mb-1"><i class="fa-solid fa-seedling text-honey-500 mr-1.5"></i>Dios nos ama y nos crea</span>
+                                <p class="text-slate-600">La creación como regalo, el valor de la familia y el agradecimiento diario.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                                <span class="font-extrabold text-catefa-700 block mb-1"><i class="fa-solid fa-book-open text-catefa-500 mr-1.5"></i>Conociendo a Jesús</span>
+                                <p class="text-slate-600">Su nacimiento, sus parábolas, sus milagros y su invitación a amar al prójimo.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                                <span class="font-extrabold text-catefa-700 block mb-1"><i class="fa-solid fa-hands-praying text-honey-500 mr-1.5"></i>Hablar con Dios</span>
+                                <p class="text-slate-600">El Padrenuestro, el Avemaría, la señal de la Cruz y el rezo en familia.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                                <span class="font-extrabold text-catefa-700 block mb-1"><i class="fa-solid fa-star text-catefa-500 mr-1.5"></i>María y los Santos</span>
+                                <p class="text-slate-600">La Virgen María como madre cercana y el ejemplo humilde de San Martín de Porres.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contenido 2do Año -->
+                    <div id="tab-panel-2" class="hidden space-y-4">
+                        <div class="p-4 rounded-2xl bg-honey-50/80 border border-honey-200/70">
+                            <h4 class="font-bold text-catefa-900 text-base">Etapa Sacramental: Reconciliación y Primera Comunión</h4>
+                            <p class="text-sm text-slate-600 mt-1">Profundizamos en el perdón de Dios, las partes de la Santa Misa y el encuentro con Jesús Eucaristía.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+                            <div class="p-4 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                                <span class="font-extrabold text-catefa-700 block mb-1"><i class="fa-solid fa-heart text-honey-500 mr-1.5"></i>El Perdón que Sana</span>
+                                <p class="text-slate-600">Los Mandamientos, el examen de conciencia adaptado a niños y la Primera Confesión.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                                <span class="font-extrabold text-catefa-700 block mb-1"><i class="fa-solid fa-bread-slice text-catefa-500 mr-1.5"></i>Jesús, Pan de Vida</span>
+                                <p class="text-slate-600">La Última Cena, la presencia real de Cristo en la Eucaristía y cómo comulgar con respeto.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                                <span class="font-extrabold text-catefa-700 block mb-1"><i class="fa-solid fa-church text-honey-500 mr-1.5"></i>Viviendo la Santa Misa</span>
+                                <p class="text-slate-600">Liturgia de la Palabra, Liturgia Eucarística, gestos, respuestas y sentido del altar.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                                <span class="font-extrabold text-catefa-700 block mb-1"><i class="fa-solid fa-dove text-catefa-500 mr-1.5"></i>Retiro y Celebración</span>
+                                <p class="text-sm text-slate-600">Jornada espiritual familiar, entrega de signos y gran fiesta de la Primera Comunión.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: EL SACRAMENTO DE LA PRIMERA COMUNIÓN Y LA CONFESIÓN -->
+    <section id="sacramento" class="py-20 sm:py-24 bg-white border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-1.5 text-catefa-600 font-extrabold text-xs tracking-[0.16em] uppercase mb-3">
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                    Corazón de nuestra Fe
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-catefa-900">La Primera Comunión y la Confesión</h2>
+                <p class="text-slate-600 mt-3 text-base leading-relaxed">
+                    La Eucaristía es "fuente y culmen de toda la vida cristiana" (Catecismo, § 1324). En la Primera Comunión, los niños reciben por primera vez a Jesús vivo y presente en el Pan consagrado.
+                </p>
+            </div>
+
+            <!-- Bloque Principal: Qué es la Eucaristía + Frutos -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+                <div class="lg:col-span-7 bg-gradient-to-br from-catefa-50/90 via-white to-pearl-50 rounded-3xl p-7 sm:p-9 border border-catefa-100 shadow-soft">
+                    <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-catefa-700 bg-white px-3.5 py-1.5 rounded-full border border-catefa-100 mb-4">
+                        <i class="fa-solid fa-sun text-honey-500"></i> Sacramento de la Eucaristía
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold font-serif text-catefa-900 mb-4">Un encuentro personal y real con Jesús</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Durante la Última Cena, Jesús tomó el pan y el vino y nos dejó el regalo más grande de su amor: quedarse con nosotros para siempre. En cada Santa Misa, por la acción del Espíritu Santo y las palabras del sacerdote, el pan y el vino se convierten verdaderamente en el Cuerpo y la Sangre de Cristo.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-6">
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
+                            <h4 class="font-bold text-catefa-800 text-sm mb-1"><i class="fa-solid fa-heart text-honey-500 mr-1.5"></i>Une más a Jesús</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Fortalece la amistad del niño con Cristo y alimenta su alma con paz y alegría.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
+                            <h4 class="font-bold text-catefa-800 text-sm mb-1"><i class="fa-solid fa-shield-heart text-catefa-500 mr-1.5"></i>Renueva la gracia</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Perdona las faltas leves y da fuerzas para ser obedientes, generosos y sinceros.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
+                            <h4 class="font-bold text-catefa-800 text-sm mb-1"><i class="fa-solid fa-people-group text-catefa-500 mr-1.5"></i>Construye fraternidad</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Nos recuerda que todos somos hermanos y nos impulsa a ayudar a quien más lo necesita.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/70">
+                            <h4 class="font-bold text-catefa-800 text-sm mb-1"><i class="fa-solid fa-house text-honey-500 mr-1.5"></i>Bendice al hogar</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Invita a papá y mamá a acercarse nuevamente a los sacramentos junto a sus hijos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Pasos para una Buena Confesión -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-soft">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-honey-600">Antes de Comulgar</span>
+                    <h3 class="text-2xl font-bold font-serif text-catefa-900 mt-1 mb-2">5 pasos para una buena Confesión</h3>
+                    <p class="text-sm text-slate-600 mb-5">Antes de su Primera Comunión, los niños celebran el Sacramento de la Reconciliación para recibir a Jesús con el corazón limpio.</p>
+
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 p-3 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                            <span class="w-7 h-7 rounded-full bg-catefa-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+                            <p class="text-sm text-slate-700"><strong class="text-catefa-900">Examen de conciencia:</strong> Recordar con sinceridad qué cosas buenas hicimos y en qué fallamos.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                            <span class="w-7 h-7 rounded-full bg-catefa-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+                            <p class="text-sm text-slate-700"><strong class="text-catefa-900">Dolor de corazón:</strong> Sentir pena sincera por haber entristecido a Dios o a quienes amamos.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                            <span class="w-7 h-7 rounded-full bg-catefa-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+                            <p class="text-sm text-slate-700"><strong class="text-catefa-900">Propósito de enmienda:</strong> Decidir mejorar cada día con la ayuda de Jesús.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                            <span class="w-7 h-7 rounded-full bg-catefa-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">4</span>
+                            <p class="text-sm text-slate-700"><strong class="text-catefa-900">Decir los pecados al sacerdote:</strong> Conversar con sencillez y confianza, sabiendo que Dios siempre abraza.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-2xl bg-pearl-50 border border-slate-200/60">
+                            <span class="w-7 h-7 rounded-full bg-honey-500 text-white text-xs font-extrabold flex items-center justify-center shrink-0">5</span>
+                            <p class="text-sm text-slate-700"><strong class="text-catefa-900">Cumplir la penitencia:</strong> Rezar o hacer el gesto de amor que el sacerdote nos recomienda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Símbolos de la Primera Comunión -->
+            <div class="bg-pearl-50 rounded-3xl p-7 sm:p-9 border border-slate-200/70">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-catefa-600">Signos llenos de sentido</span>
+                        <h3 class="text-2xl font-bold font-serif text-catefa-900 mt-1">Símbolos de la Primera Comunión</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 max-w-md">Cada signo visible ayuda a los niños a comprender el tesoro invisible de la gracia que reciben.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/70">
+                        <div class="w-10 h-10 rounded-xl bg-honey-50 text-honey-600 flex items-center justify-center mb-3"><i class="fa-solid fa-bread-slice"></i></div>
+                        <h4 class="font-bold text-catefa-900 text-sm mb-1">El Pan y el Vino</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Se convierten en el Cuerpo y la Sangre de Cristo, alimento de vida eterna.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/70">
+                        <div class="w-10 h-10 rounded-xl bg-catefa-50 text-catefa-600 flex items-center justify-center mb-3"><i class="fa-solid fa-fire-flame-simple"></i></div>
+                        <h4 class="font-bold text-catefa-900 text-sm mb-1">La Vela Encendida</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Recuerda la luz de Cristo recibida en el Bautismo, que hoy brilla con más fuerza.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/70">
+                        <div class="w-10 h-10 rounded-xl bg-catefa-50 text-catefa-600 flex items-center justify-center mb-3"><i class="fa-solid fa-shirt"></i></div>
+                        <h4 class="font-bold text-catefa-900 text-sm mb-1">Vestimenta Blanca</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Signo de pureza, alegría y de revestirse de Cristo para la gran fiesta.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/70">
+                        <div class="w-10 h-10 rounded-xl bg-honey-50 text-honey-600 flex items-center justify-center mb-3"><i class="fa-solid fa-book-bible"></i></div>
+                        <h4 class="font-bold text-catefa-900 text-sm mb-1">La Sagrada Biblia</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">La Palabra viva de Dios que ilumina y guía las decisiones de toda la familia.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/70">
+                        <div class="w-10 h-10 rounded-xl bg-catefa-50 text-catefa-600 flex items-center justify-center mb-3"><i class="fa-solid fa-cross"></i></div>
+                        <h4 class="font-bold text-catefa-900 text-sm mb-1">El Santo Rosario</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Acompaña al niño de la mano de la Virgen María a contemplar la vida de Jesús.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: INSCRIPCIONES Y CONTACTO CON LA SRA. NANCY -->
+    <section id="inscripciones" class="py-20 sm:py-24 bg-pearl-50 border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-catefa-600 font-extrabold text-xs tracking-[0.16em] uppercase mb-3">
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                    Inscripciones Abiertas
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-catefa-900">Requisitos e Inscripción</h2>
+                <p class="text-slate-600 mt-3 text-base">Inscribir a tu familia es muy sencillo: comunícate directamente por WhatsApp con nuestra secretaria parroquial.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+                <!-- Requisitos -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/80 shadow-soft flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold font-serif text-catefa-900 mb-6">¿Qué necesitamos para inscribirnos?</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3.5">
+                                <span class="w-8 h-8 rounded-xl bg-catefa-50 text-catefa-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-child-reaching"></i></span>
+                                <div>
+                                    <p class="font-bold text-slate-800 text-sm sm:text-base">Edad recomendada</p>
+                                    <p class="text-sm text-slate-600">Niños y niñas a partir de los 8 o 9 años (usualmente desde 3.º o 4.º de primaria).</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <span class="w-8 h-8 rounded-xl bg-catefa-50 text-catefa-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-file-lines"></i></span>
+                                <div>
+                                    <p class="font-bold text-slate-800 text-sm sm:text-base">Documentos básicos</p>
+                                    <p class="text-sm text-slate-600">Copia del DNI del niño/a y de los padres, y copia de la partida de Bautismo (si aún no está bautizado, igual puede inscribirse y lo preparamos en el proceso).</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3.5">
+                                <span class="w-8 h-8 rounded-xl bg-honey-50 text-honey-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-calendar-check"></i></span>
+                                <div>
+                                    <p class="font-bold text-slate-800 text-sm sm:text-base">Compromiso dominical en familia</p>
+                                    <p class="text-sm text-slate-600">Asistencia de los niños junto al papá, mamá o apoderado todos los domingos de <strong>9:30 AM a 12:00 PM</strong> (incluyendo la Misa Familiar).</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Directa de Inscripción (Sra. Nancy) -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-catefa-800 via-catefa-700 to-catefa-600 text-white rounded-3xl p-7 sm:p-9 shadow-float flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-honey-400/20 blur-2xl pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <span class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-honey-100 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-5">
+                            <i class="fa-brands fa-whatsapp text-emerald-300 text-sm"></i>
+                            Inscripción Directa
+                        </span>
+
+                        <h3 class="text-2xl sm:text-3xl font-bold font-serif leading-snug mb-2">Secretaría Parroquial</h3>
+                        <p class="text-catefa-100 text-sm leading-relaxed mb-6">
+                            Atendida con mucho cariño por la <strong class="text-white">Sra. Nancy</strong>. Escríbele por WhatsApp para recibir la ficha de inscripción y resolver cualquier consulta.
+                        </p>
+
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 mb-6 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-wider text-catefa-200 font-bold">WhatsApp de Inscripciones</span>
+                                <span class="text-xl sm:text-2xl font-extrabold tracking-wide text-white">904 312 189</span>
+                            </div>
+                            <button type="button"
+                                    onclick="copyToClipboard('904312189', '¡Número de la Sra. Nancy copiado!')"
+                                    class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i> Copiar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 space-y-3">
+                        <a href="https://wa.me/51904312189?text=Hola%20Sra.%20Nancy,%20bendiciones.%20Quisiera%20inscribir%20a%20mi%20hijo/a%20en%20la%20Catequesis%20Familiar%20de%20la%20Parroquia%20Santuario%20San%20Mart%C3%ADn%20de%20Porres."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-base py-4 px-5 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            Inscribirme por WhatsApp
+                        </a>
+                        <p class="text-center text-xs text-catefa-100">
+                            Sra. Nancy · Parroquia Santuario San Martín de Porres
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: ASISTENTE CATÓLICO FAMILIAR (IA CON BASES FIRMES Y FUENTES REALES) -->
+    <section id="guia-ia" class="py-20 sm:py-24 bg-white border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-catefa-600 font-extrabold text-xs tracking-[0.16em] uppercase mb-3">
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                    Formación con Bases Firmes
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-catefa-900">Asistente Católico para la Familia</h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Resuelve dudas de fe en casa junto a tus hijos con respuestas fieles a la Sagrada Escritura, el Catecismo de la Iglesia Católica y enlaces a fuentes oficiales de la Santa Sede.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Ventana del Asistente -->
+                <div class="lg:col-span-8 bg-white rounded-[2rem] border border-slate-200/80 shadow-float overflow-hidden flex flex-col">
+
+                    <!-- Cabecera del chat + Selector Modo Padres / Modo Niños -->
+                    <div class="bg-gradient-to-r from-catefa-800 to-catefa-600 text-white p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-honey-200 text-xl shrink-0">
+                                <i class="fa-solid fa-book-bible"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold font-serif text-lg leading-tight">Guía Católica Familiar</h3>
+                                <p class="text-xs text-catefa-100">Basada en la Sagrada Escritura y el Catecismo (CIC)</p>
+                            </div>
+                        </div>
+
+                        <div class="inline-flex bg-catefa-950/35 p-1 rounded-xl border border-white/15 text-xs font-bold">
+                            <button type="button" id="ai-mode-padres" onclick="setAiMode('padres')"
+                                    class="px-3.5 py-1.5 rounded-lg bg-white text-catefa-800 shadow-sm transition-all">
+                                Modo Padres
+                            </button>
+                            <button type="button" id="ai-mode-ninos" onclick="setAiMode('ninos')"
+                                    class="px-3.5 py-1.5 rounded-lg text-catefa-100 hover:text-white transition-all">
+                                Modo Niños
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Área de Mensajes -->
+                    <div id="ai-chat-messages" class="clean-scroll p-5 sm:p-6 space-y-4 bg-pearl-50/70 h-[370px] overflow-y-auto">
+                        <!-- Mensaje de bienvenida -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-catefa-600 text-white flex items-center justify-center text-xs shrink-0 mt-1">
+                                <i class="fa-solid fa-cross"></i>
+                            </div>
+                            <div class="bg-white rounded-2xl rounded-tl-none p-4 border border-slate-200/70 shadow-sm max-w-[90%] space-y-2">
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    ¡Paz y bien! Soy la <strong>Guía Católica Familiar</strong> de la Parroquia Santuario San Martín de Porres. Puedo ayudarte a explicar a tus hijos qué es la <strong>Eucaristía</strong>, cómo prepararse para la <strong>Confesión</strong>, el sentido de la <strong>Misa</strong>, la <strong>oración en familia</strong>, el <strong>Santo Rosario</strong> o la vida de <strong>San Martín de Porres</strong>.
+                                </p>
+                                <p class="text-xs text-catefa-700 font-bold">
+                                    Elige una pregunta rápida abajo o escribe tu propia consulta.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preguntas rápidas sugeridas -->
+                    <div class="px-5 pt-3 pb-2 bg-white border-t border-slate-200/70 flex flex-wrap gap-2">
+                        <button type="button" onclick="askQuickQuestion('¿Qué es la Eucaristía y por qué es tan importante?')"
+                                class="text-xs font-bold bg-catefa-50 hover:bg-catefa-100 text-catefa-700 px-3 py-1.5 rounded-full transition-colors">
+                            ¿Qué es la Eucaristía?
+                        </button>
+                        <button type="button" onclick="askQuickQuestion('¿Cómo explicar la Confesión a mi hijo sin miedo?')"
+                                class="text-xs font-bold bg-catefa-50 hover:bg-catefa-100 text-catefa-700 px-3 py-1.5 rounded-full transition-colors">
+                            ¿Cómo explicar la Confesión?
+                        </button>
+                        <button type="button" onclick="askQuickQuestion('¿Cuáles son los 10 Mandamientos y cómo enseñarlos en casa?')"
+                                class="text-xs font-bold bg-catefa-50 hover:bg-catefa-100 text-catefa-700 px-3 py-1.5 rounded-full transition-colors">
+                            Los 10 Mandamientos
+                        </button>
+                        <button type="button" onclick="askQuickQuestion('¿Quién fue San Martín de Porres y qué nos enseña?')"
+                                class="text-xs font-bold bg-catefa-50 hover:bg-catefa-100 text-catefa-700 px-3 py-1.5 rounded-full transition-colors">
+                            San Martín de Porres
+                        </button>
+                        <button type="button" onclick="askQuickQuestion('¿Cómo rezar el Santo Rosario en familia?')"
+                                class="text-xs font-bold bg-catefa-50 hover:bg-catefa-100 text-catefa-700 px-3 py-1.5 rounded-full transition-colors">
+                            Rezar el Rosario
+                        </button>
+                        <button type="button" onclick="askQuickQuestion('¿Cuáles son los 7 Sacramentos de la Iglesia?')"
+                                class="text-xs font-bold bg-catefa-50 hover:bg-catefa-100 text-catefa-700 px-3 py-1.5 rounded-full transition-colors">
+                            Los 7 Sacramentos
+                        </button>
+                    </div>
+
+                    <!-- Barra de entrada -->
+                    <form onsubmit="handleAiSubmit(event)" class="p-4 bg-white flex items-center gap-2.5">
+                        <input id="ai-user-input"
+                               type="text"
+                               placeholder="Escribe tu pregunta sobre la fe católica o la catequesis..."
+                               class="flex-1 bg-pearl-100 border border-slate-200/90 focus:border-catefa-500 focus:bg-white focus:outline-none rounded-2xl px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400">
+                        <button type="submit"
+                                aria-label="Enviar pregunta"
+                                class="bg-catefa-600 hover:bg-catefa-700 text-white font-bold px-5 py-3 rounded-2xl shadow-sm transition-colors flex items-center gap-2 shrink-0">
+                            <span class="hidden sm:inline text-sm">Consultar</span>
+                            <i class="fa-solid fa-paper-plane text-sm"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Panel Lateral de Fuentes Oficiales Verificadas -->
+                <div class="lg:col-span-4 space-y-5">
+                    <div class="bg-pearl-50 rounded-3xl p-6 border border-slate-200/80">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-catefa-600">Fuentes Oficiales</span>
+                        <h3 class="text-xl font-bold font-serif text-catefa-900 mt-1 mb-3">Biblioteca de la Santa Sede</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            Todas las orientaciones de este asistente se fundamentan en textos oficiales de la Iglesia Católica que puedes consultar directamente:
+                        </p>
+
+                        <div class="space-y-2.5 text-sm">
+                            <a href="https://www.vatican.va/archive/catechism_sp/index_sp.html" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white border border-slate-200/70 hover:border-catefa-300 hover:shadow-sm transition-all">
+                                <span class="font-bold text-catefa-900 text-xs sm:text-sm"><i class="fa-solid fa-book text-catefa-600 mr-2"></i>Catecismo de la Iglesia Católica</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 text-xs"></i>
+                            </a>
+                            <a href="https://www.vatican.va/archive/catechism_sp/p2s2c1a3_sp.html" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white border border-slate-200/70 hover:border-catefa-300 hover:shadow-sm transition-all">
+                                <span class="font-bold text-catefa-900 text-xs sm:text-sm"><i class="fa-solid fa-sun text-honey-500 mr-2"></i>La Eucaristía (CIC §§ 1322–1419)</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 text-xs"></i>
+                            </a>
+                            <a href="https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white border border-slate-200/70 hover:border-catefa-300 hover:shadow-sm transition-all">
+                                <span class="font-bold text-catefa-900 text-xs sm:text-sm"><i class="fa-solid fa-bookmark text-catefa-600 mr-2"></i>Compendio del Catecismo</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 text-xs"></i>
+                            </a>
+                            <a href="https://www.vatican.va/archive/ESL0506/_INDEX.HTM" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white border border-slate-200/70 hover:border-catefa-300 hover:shadow-sm transition-all">
+                                <span class="font-bold text-catefa-900 text-xs sm:text-sm"><i class="fa-solid fa-book-bible text-honey-600 mr-2"></i>La Sagrada Biblia (Vatican.va)</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 text-xs"></i>
+                            </a>
+                            <a href="https://www.vatican.va/content/john-xxiii/es/homilies/1962/documents/hf_j-xxiii_hom_19620506_martin-porres.html" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-white border border-slate-200/70 hover:border-catefa-300 hover:shadow-sm transition-all">
+                                <span class="font-bold text-catefa-900 text-xs sm:text-sm"><i class="fa-solid fa-star text-catefa-600 mr-2"></i>Canonización de San Martín</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-honey-50/80 border border-honey-200/80 rounded-3xl p-5 text-xs text-slate-700 leading-relaxed">
+                        <p class="font-extrabold text-catefa-900 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-heart text-honey-600"></i> Acompañamiento Pastoral
+                        </p>
+                        Esta guía es un apoyo para conversar en casa. Para situaciones sacramentales particulares, acércate siempre con confianza a los sacerdotes y catequistas de nuestra parroquia.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 6: ORACIONES PARA REZAR EN FAMILIA -->
+    <section id="oraciones" class="py-20 sm:py-24 bg-pearl-50 border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-catefa-600 font-extrabold text-xs tracking-[0.16em] uppercase mb-3">
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                    Devocionario del Hogar
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-catefa-900">Oraciones para Rezar en Familia</h2>
+                <p class="text-slate-600 mt-3 text-base">Toca cualquier tarjeta para leerla en grande o copiarla para compartir en casa.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <button type="button" onclick="openPrayerModal('padrenuestro')"
+                        class="text-left bg-white p-6 rounded-3xl border border-slate-200/70 hover:border-catefa-300 hover:shadow-card-hover transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-catefa-50 text-catefa-600 flex items-center justify-center text-lg mb-4 group-hover:bg-catefa-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-hands-praying"></i>
+                        </div>
+                        <h3 class="font-bold font-serif text-lg text-catefa-900 mb-1">Padre Nuestro</h3>
+                        <p class="text-sm text-slate-500">La oración que Jesús mismo enseñó a sus discípulos.</p>
+                    </div>
+                    <span class="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-extrabold text-catefa-600 group-hover:text-catefa-800">
+                        Leer oración <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </span>
+                </button>
+
+                <button type="button" onclick="openPrayerModal('avemaria')"
+                        class="text-left bg-white p-6 rounded-3xl border border-slate-200/70 hover:border-catefa-300 hover:shadow-card-hover transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-catefa-50 text-catefa-600 flex items-center justify-center text-lg mb-4 group-hover:bg-catefa-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <h3 class="font-bold font-serif text-lg text-catefa-900 mb-1">Ave María</h3>
+                        <p class="text-sm text-slate-500">Saludo filial de amor y confianza a nuestra Madre del Cielo.</p>
+                    </div>
+                    <span class="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-extrabold text-catefa-600 group-hover:text-catefa-800">
+                        Leer oración <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </span>
+                </button>
+
+                <button type="button" onclick="openPrayerModal('alimentos')"
+                        class="text-left bg-white p-6 rounded-3xl border border-slate-200/70 hover:border-catefa-300 hover:shadow-card-hover transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-honey-50 text-honey-600 flex items-center justify-center text-lg mb-4 group-hover:bg-honey-500 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3 class="font-bold font-serif text-lg text-catefa-900 mb-1">Bendición de los Alimentos</h3>
+                        <p class="text-sm text-slate-500">Para dar gracias a Dios juntos alrededor de la mesa.</p>
+                    </div>
+                    <span class="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-extrabold text-catefa-600 group-hover:text-catefa-800">
+                        Leer oración <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </span>
+                </button>
+
+                <button type="button" onclick="openPrayerModal('contricion')"
+                        class="text-left bg-white p-6 rounded-3xl border border-slate-200/70 hover:border-catefa-300 hover:shadow-card-hover transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-catefa-50 text-catefa-600 flex items-center justify-center text-lg mb-4 group-hover:bg-catefa-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h3 class="font-bold font-serif text-lg text-catefa-900 mb-1">Acto de Contrición</h3>
+                        <p class="text-sm text-slate-500">Oración sincera de perdón para la Confesión y cada noche.</p>
+                    </div>
+                    <span class="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-extrabold text-catefa-600 group-hover:text-catefa-800">
+                        Leer oración <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </span>
+                </button>
+
+                <button type="button" onclick="openPrayerModal('angel')"
+                        class="text-left bg-white p-6 rounded-3xl border border-slate-200/70 hover:border-catefa-300 hover:shadow-card-hover transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-honey-50 text-honey-600 flex items-center justify-center text-lg mb-4 group-hover:bg-honey-500 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <h3 class="font-bold font-serif text-lg text-catefa-900 mb-1">Ángel de la Guarda</h3>
+                        <p class="text-sm text-slate-500">Oración tierna para rezar con los niños antes de dormir.</p>
+                    </div>
+                    <span class="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-extrabold text-catefa-600 group-hover:text-catefa-800">
+                        Leer oración <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </span>
+                </button>
+
+                <button type="button" onclick="openPrayerModal('sanmartin')"
+                        class="text-left bg-white p-6 rounded-3xl border border-slate-200/70 hover:border-catefa-300 hover:shadow-card-hover transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-catefa-50 text-catefa-600 flex items-center justify-center text-lg mb-4 group-hover:bg-catefa-600 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="font-bold font-serif text-lg text-catefa-900 mb-1">Oración a San Martín de Porres</h3>
+                        <p class="text-sm text-slate-500">Pidiendo humildad, servicio y paz para nuestras familias.</p>
+                    </div>
+                    <span class="mt-4 pt-3 border-t border-slate-100 inline-flex items-center gap-1.5 text-xs font-extrabold text-catefa-600 group-hover:text-catefa-800">
+                        Leer oración <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-0.5 transition-transform"></i>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 7: GALERÍA FAMILIAR -->
+    <section id="galeria" class="py-20 sm:py-24 bg-white border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-catefa-600 font-extrabold text-xs tracking-[0.16em] uppercase mb-3">
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                    Recuerdos en Comunidad
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-catefa-900">Galería de Nuestra Catequesis</h2>
+                <p class="text-slate-600 mt-3 text-base">Momentos de alegría, oración y encuentro familiar en el Santuario San Martín de Porres.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Galería 1 -->
+                <button type="button" onclick="openLightbox(this)" data-caption="Encuentros de Padres e Hijos" class="text-left group bg-pearl-50 p-2.5 rounded-3xl border border-slate-200/70 hover:shadow-card-hover transition-all duration-300 focus:outline-none">
+                    <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-gradient-to-br from-catefa-50 via-white to-honey-50 relative">
+                        <img src="galeria-1.jpg"
+                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                             alt="Encuentros de Padres e Hijos"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden gallery-svg-fallback w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-catefa-50 via-pearl-50 to-honey-50">
+                            <svg viewBox="0 0 180 120" class="w-36 h-24 mb-2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="90" cy="60" r="52" fill="#E3F0FB"/>
+                                <circle cx="62" cy="48" r="12" fill="#1D84C7"/>
+                                <path d="M44 86C44 74 52 66 62 66C72 66 80 74 80 86" fill="#106AA8"/>
+                                <circle cx="118" cy="48" r="12" fill="#1D84C7"/>
+                                <path d="M100 86C100 74 108 66 118 66C128 66 136 74 136 86" fill="#106AA8"/>
+                                <circle cx="90" cy="58" r="10" fill="#F59E0B"/>
+                                <path d="M76 88C76 78 82 72 90 72C98 72 104 78 104 88" fill="#D97706"/>
+                                <path d="M90 25C92 20 98 20 100 25C102 30 90 38 90 38C90 38 78 30 80 25C82 20 88 20 90 25Z" fill="#F59E0B"/>
+                            </svg>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-catefa-600">Familia en Catequesis</span>
+                        </div>
+                        <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-catefa-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </span>
+                    </div>
+                    <p class="px-2 py-3.5 text-sm font-bold text-slate-700 group-hover:text-catefa-700 transition-colors">Encuentros de Padres e Hijos</p>
+                </button>
+
+                <!-- Galería 2 -->
+                <button type="button" onclick="openLightbox(this)" data-caption="Descubriendo la Palabra de Dios" class="text-left group bg-pearl-50 p-2.5 rounded-3xl border border-slate-200/70 hover:shadow-card-hover transition-all duration-300 focus:outline-none">
+                    <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-gradient-to-br from-catefa-50 via-white to-catefa-100/60 relative">
+                        <img src="galeria-2.jpg"
+                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                             alt="Descubriendo la Palabra de Dios"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden gallery-svg-fallback w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-catefa-50 via-white to-catefa-100/70">
+                            <svg viewBox="0 0 180 120" class="w-36 h-24 mb-2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="90" cy="60" r="52" fill="#FEF3C7"/>
+                                <path d="M44 42C60 36 78 38 90 48C102 38 120 36 136 42V86C120 80 102 82 90 92C78 82 60 80 44 86V42Z" fill="#FFFFFF" stroke="#106AA8" stroke-width="3.5" stroke-linejoin="round"/>
+                                <line x1="90" y1="48" x2="90" y2="92" stroke="#106AA8" stroke-width="3"/>
+                                <line x1="56" y1="54" x2="78" y2="57" stroke="#91C8EE" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="56" y1="65" x2="78" y2="68" stroke="#91C8EE" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="102" y1="57" x2="124" y2="54" stroke="#91C8EE" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="102" y1="68" x2="124" y2="65" stroke="#91C8EE" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M90 18V32M83 25H97" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-catefa-600">Sagrada Escritura</span>
+                        </div>
+                        <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-catefa-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </span>
+                    </div>
+                    <p class="px-2 py-3.5 text-sm font-bold text-slate-700 group-hover:text-catefa-700 transition-colors">Descubriendo la Palabra de Dios</p>
+                </button>
+
+                <!-- Galería 3 -->
+                <button type="button" onclick="openLightbox(this)" data-caption="Santa Misa Dominical" class="text-left group bg-pearl-50 p-2.5 rounded-3xl border border-slate-200/70 hover:shadow-card-hover transition-all duration-300 focus:outline-none">
+                    <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-gradient-to-br from-honey-50 via-white to-catefa-50 relative">
+                        <img src="galeria-3.jpg"
+                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                             alt="Santa Misa Dominical"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden gallery-svg-fallback w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-honey-50 via-pearl-50 to-catefa-50">
+                            <svg viewBox="0 0 180 120" class="w-36 h-24 mb-2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="90" cy="60" r="52" fill="#E3F0FB"/>
+                                <circle cx="90" cy="36" r="15" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+                                <path d="M90 28V44M83 36H97" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M68 54H112C112 70 102 79 90 79C78 79 68 70 68 54Z" fill="#F59E0B"/>
+                                <rect x="86" y="78" width="8" height="16" fill="#D97706"/>
+                                <path d="M72 98H108C105 93 98 91 90 91C82 91 75 93 72 98Z" fill="#D97706"/>
+                            </svg>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-honey-600">Jesús Eucaristía</span>
+                        </div>
+                        <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-catefa-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </span>
+                    </div>
+                    <p class="px-2 py-3.5 text-sm font-bold text-slate-700 group-hover:text-catefa-700 transition-colors">Santa Misa Dominical</p>
+                </button>
+
+                <!-- Galería 4: Fe y Vida Cristiana en el Hogar -->
+                <button type="button" onclick="openLightbox(this)" data-caption="Fe y Vida Cristiana en el Hogar" class="text-left group bg-pearl-50 p-2.5 rounded-3xl border border-slate-200/70 hover:shadow-card-hover transition-all duration-300 focus:outline-none">
+                    <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-gradient-to-br from-honey-50/80 via-white to-catefa-50 relative">
+                        <img src="galeria-4.jpg"
+                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                             alt="Fe y Vida Cristiana en el Hogar"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden gallery-svg-fallback w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-honey-50/80 via-white to-catefa-50">
+                            <svg viewBox="0 0 180 120" class="w-36 h-24 mb-2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="90" cy="60" r="52" fill="#FEF3C7"/>
+                                <path d="M46 62L90 28L134 62" stroke="#106AA8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M58 58V94H122V58" fill="#FFFFFF" stroke="#106AA8" stroke-width="3.5" stroke-linejoin="round"/>
+                                <path d="M90 66C92.5 60.5 100 60.5 102 66C104 71.5 90 82 90 82C90 82 76 71.5 78 66C80 60.5 87.5 60.5 90 66Z" fill="#F59E0B"/>
+                                <circle cx="130" cy="34" r="6" fill="#F59E0B" opacity="0.7"/>
+                            </svg>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-catefa-600">Fe y Vida Cristiana</span>
+                        </div>
+                        <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-catefa-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </span>
+                    </div>
+                    <p class="px-2 py-3.5 text-sm font-bold text-slate-700 group-hover:text-catefa-700 transition-colors">Fe y Vida Cristiana en el Hogar</p>
+                </button>
+
+                <!-- Galería 5 -->
+                <button type="button" onclick="openLightbox(this)" data-caption="Oración del Santo Rosario" class="text-left group bg-pearl-50 p-2.5 rounded-3xl border border-slate-200/70 hover:shadow-card-hover transition-all duration-300 focus:outline-none">
+                    <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-gradient-to-br from-catefa-50 via-white to-catefa-100/70 relative">
+                        <img src="galeria-5.jpg"
+                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                             alt="Oración del Santo Rosario"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden gallery-svg-fallback w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-catefa-50 via-pearl-50 to-catefa-100/60">
+                            <svg viewBox="0 0 180 120" class="w-36 h-24 mb-2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="90" cy="60" r="52" fill="#E3F0FB"/>
+                                <circle cx="90" cy="48" r="24" stroke="#1D84C7" stroke-width="3.5" stroke-dasharray="1 8" stroke-linecap="round"/>
+                                <circle cx="90" cy="72" r="5" fill="#F59E0B"/>
+                                <line x1="90" y1="77" x2="90" y2="100" stroke="#106AA8" stroke-width="3.5" stroke-linecap="round"/>
+                                <line x1="82" y1="88" x2="98" y2="88" stroke="#106AA8" stroke-width="3.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-catefa-600">Santo Rosario</span>
+                        </div>
+                        <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-catefa-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </span>
+                    </div>
+                    <p class="px-2 py-3.5 text-sm font-bold text-slate-700 group-hover:text-catefa-700 transition-colors">Oración del Santo Rosario</p>
+                </button>
+
+                <!-- Galería 6 -->
+                <button type="button" onclick="openLightbox(this)" data-caption="Jornadas de Fraternidad" class="text-left group bg-pearl-50 p-2.5 rounded-3xl border border-slate-200/70 hover:shadow-card-hover transition-all duration-300 focus:outline-none">
+                    <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-gradient-to-br from-catefa-50 via-white to-honey-50 relative">
+                        <img src="galeria-6.jpg"
+                             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                             alt="Jornadas de Fraternidad"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="hidden gallery-svg-fallback w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-catefa-50 via-white to-honey-50">
+                            <svg viewBox="0 0 180 120" class="w-36 h-24 mb-2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="90" cy="60" r="52" fill="#FEF3C7"/>
+                                <path d="M58 92V56L90 32L122 56V92H58Z" fill="#FFFFFF" stroke="#106AA8" stroke-width="3.5" stroke-linejoin="round"/>
+                                <path d="M90 16V30M84 22H96" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M81 92V74C81 69 85 65 90 65C95 65 99 69 99 74V92" fill="#C4E0F6" stroke="#106AA8" stroke-width="3"/>
+                                <circle cx="90" cy="50" r="6" fill="#F59E0B"/>
+                            </svg>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-catefa-700">Comunidad Parroquial</span>
+                        </div>
+                        <span class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-catefa-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                            <i class="fa-solid fa-expand text-xs"></i>
+                        </span>
+                    </div>
+                    <p class="px-2 py-3.5 text-sm font-bold text-slate-700 group-hover:text-catefa-700 transition-colors">Jornadas de Fraternidad</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 8: MÚSICA CATÓLICA FAMILIAR (REPRODUCTOR INTERACTIVO + CANCIONERO) -->
+    <section id="musica" class="py-20 sm:py-24 bg-pearl-50 border-t border-slate-200/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-catefa-600 font-extrabold text-xs tracking-[0.16em] uppercase mb-3">
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                    Cantar es Orar Dos Veces
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-catefa-900">Música Católica para la Familia</h2>
+                <p class="text-slate-600 mt-3 text-base">Escucha nuestros cantos familiares y acompaña a tus hijos siguiendo la letra en vivo.</p>
+            </div>
+
+            <div class="bg-white rounded-[2.25rem] border border-slate-200/80 shadow-float overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+
+                    <!-- Escenario "Sonando Ahora" -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-catefa-800 via-catefa-700 to-catefa-600 text-white p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -top-16 -right-16 w-52 h-52 rounded-full bg-honey-400/20 blur-2xl pointer-events-none"></div>
+                        <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-catefa-300/20 blur-2xl pointer-events-none"></div>
+
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between gap-2 mb-7">
+                                <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 text-honey-100 text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+                                    <i class="fa-solid fa-music text-honey-200"></i>
+                                    <span id="player-status-text">Listo para cantar</span>
+                                </span>
+
+                                <div id="player-eq" class="eq-paused flex items-end gap-1 h-5 px-2" aria-hidden="true">
+                                    <span class="eq-bar w-1 rounded-full bg-honey-200"></span>
+                                    <span class="eq-bar w-1 rounded-full bg-white"></span>
+                                    <span class="eq-bar w-1 rounded-full bg-honey-200"></span>
+                                    <span class="eq-bar w-1 rounded-full bg-catefa-200"></span>
+                                </div>
+                            </div>
+
+                            <!-- Disco Animado -->
+                            <div class="flex flex-col items-center text-center mb-7">
+                                <div class="relative mb-5">
+                                    <div id="player-disc" class="spin-vinyl spin-paused w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-tr from-catefa-950 via-catefa-900 to-catefa-800 p-3 shadow-2xl border-4 border-white/20 flex items-center justify-center">
+                                        <div class="w-full h-full rounded-full border border-white/15 flex items-center justify-center">
+                                            <div id="player-art-core" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-honey-400 to-honey-600 text-white flex items-center justify-center text-2xl sm:text-3xl shadow-inner">
+                                                <i id="player-art-icon" class="fa-solid fa-music"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span id="player-track-num" class="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-white text-catefa-700 shadow-md flex items-center justify-center text-xs font-extrabold">01</span>
+                                </div>
+
+                                <span id="player-category" class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-honey-200 mb-1">Comunión y Adoración</span>
+                                <h3 id="player-title" class="text-2xl sm:text-[1.65rem] font-bold font-serif leading-snug text-white">Bendito, Bendito sea Dios</h3>
+                                <p class="text-xs text-catefa-100 mt-1">Cancionero Tradicional Católico · SMP</p>
+                            </div>
+
+                            <!-- Barra de Progreso -->
+                            <div class="mb-6">
+                                <input id="player-progress"
+                                       type="range"
+                                       min="0"
+                                       max="100"
+                                       value="0"
+                                       step="0.1"
+                                       oninput="seekTrack(this.value)"
+                                       aria-label="Progreso de la canción"
+                                       class="music-range w-full">
+                                <div class="flex justify-between text-[11px] font-bold text-catefa-100 mt-1.5">
+                                    <span id="player-current-time">0:00</span>
+                                    <span id="player-duration">0:00</span>
+                                </div>
+                            </div>
+
+                            <!-- Botones de Control -->
+                            <div class="flex items-center justify-center gap-3 sm:gap-4 mb-6">
+                                <button type="button" id="player-repeat-btn" onclick="toggleRepeat()" title="Repetir canto" aria-label="Repetir canto"
+                                        class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-repeat text-sm"></i>
+                                </button>
+                                <button type="button" onclick="prevTrack()" title="Canto anterior" aria-label="Canto anterior"
+                                        class="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-backward-step text-base"></i>
+                                </button>
+                                <button type="button" onclick="togglePlayPause()" aria-label="Reproducir o pausar"
+                                        class="w-16 h-16 rounded-full bg-white hover:bg-honey-50 text-catefa-700 shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105 active:scale-95">
+                                    <i id="player-play-icon" class="fa-solid fa-play ml-1"></i>
+                                </button>
+                                <button type="button" onclick="nextTrack()" title="Siguiente canto" aria-label="Siguiente canto"
+                                        class="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-forward-step text-base"></i>
+                                </button>
+                                <button type="button" onclick="openCurrentTrackLyricsModal()" title="Ver letra en grande" aria-label="Ver letra en grande"
+                                        class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-expand text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Volumen y Aviso -->
+                        <div class="relative z-10 pt-4 border-t border-white/15 space-y-3">
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="toggleMute()" aria-label="Silenciar volumen" class="text-catefa-100 hover:text-white transition-colors">
+                        <!-- Volumen -->
+                        <div class="relative z-10 pt-4 border-t border-white/15">
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="toggleMute()" aria-label="Silenciar volumen" class="text-catefa-100 hover:text-white transition-colors">
+                                    <i id="player-volume-icon" class="fa-solid fa-volume-high text-sm w-5"></i>
+                                </button>
+                                <input id="player-volume" type="range" min="0" max="1" step="0.05" value="0.85" oninput="setPlayerVolume(this.value)" aria-label="Volumen" class="music-range flex-1">
+                            </div>
+                        </div>
+
+                        <audio id="catholic-audio" preload="metadata"></audio>
+                    </div>
+
+                    <!-- Lista de Reproducción + Letra en Vivo -->
+                    <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between bg-white">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-5">
+                                <div>
+                                    <h3 class="text-xl font-bold font-serif text-catefa-900">Cancionero Familiar</h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Selecciona un canto para reproducirlo y cantar juntos</p>
+                                </div>
+                                <span class="text-xs font-extrabold bg-catefa-50 text-catefa-700 border border-catefa-100 px-3 py-1 rounded-full">6 Cantos</span>
+                            </div>
+
+                            <div id="music-playlist" class="space-y-2.5 mb-6"></div>
+                        </div>
+
+                        <div class="bg-pearl-50 rounded-3xl border border-slate-200/70 p-5">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-catefa-700 flex items-center gap-2">
+                                    <i class="fa-solid fa-book-open text-honey-500"></i>
+                                    Letra para cantar en familia
+                                </span>
+                                <button type="button" onclick="copyCurrentLyrics()"
+                                        class="text-xs font-bold text-catefa-600 hover:text-catefa-800 flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-white transition-colors">
+                                    <i class="fa-regular fa-copy"></i> Copiar
+                                </button>
+                            </div>
+                            <div id="player-live-lyrics" class="clean-scroll text-sm text-slate-700 leading-relaxed whitespace-pre-line max-h-40 overflow-y-auto pr-2 font-medium"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 9: PREGUNTAS FRECUENTES -->
+    <section id="faq" class="py-20 sm:py-24 bg-white border-t border-slate-200/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center mb-12">
+                <span class="inline-flex items-center gap-1.5 text-catefa-600 font-extrabold text-xs tracking-[0.16em] uppercase mb-3">
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                    Dudas Comunes
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-catefa-900">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="space-y-3.5">
+                <div class="faq-item bg-pearl-50 rounded-2xl border border-slate-200/70 overflow-hidden transition-colors">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full text-left p-5 sm:p-6 flex justify-between items-center gap-4 font-bold text-catefa-900 hover:text-catefa-600 transition-colors">
+                        <span class="flex items-center gap-3 text-sm sm:text-base"><i class="fa-regular fa-circle-question text-catefa-500 text-lg shrink-0"></i> ¿Qué pasa si mi hijo/a todavía no está bautizado/a?</span>
+                        <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 text-sm shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-5 pl-12 sm:pl-14 text-sm text-slate-600 leading-relaxed">
+                        ¡Puede inscribirse sin ningún problema! Durante el proceso de la Catequesis Familiar acompañaremos a tu familia con mucho cariño y coordinaremos la preparación y celebración de su Bautismo antes de recibir la Primera Comunión.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-pearl-50 rounded-2xl border border-slate-200/70 overflow-hidden transition-colors">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full text-left p-5 sm:p-6 flex justify-between items-center gap-4 font-bold text-catefa-900 hover:text-catefa-600 transition-colors">
+                        <span class="flex items-center gap-3 text-sm sm:text-base"><i class="fa-regular fa-circle-question text-catefa-500 text-lg shrink-0"></i> ¿Es indispensable que asistan papá o mamá?</span>
+                        <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 text-sm shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-5 pl-12 sm:pl-14 text-sm text-slate-600 leading-relaxed">
+                        Sí. En la Catequesis Familiar al menos uno de los padres o el apoderado responsable acompaña al niño todos los domingos (de 9:30 AM a 12:00 PM) para crecer juntos en la fe y continuar el diálogo en el hogar.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-pearl-50 rounded-2xl border border-slate-200/70 overflow-hidden transition-colors">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full text-left p-5 sm:p-6 flex justify-between items-center gap-4 font-bold text-catefa-900 hover:text-catefa-600 transition-colors">
+                        <span class="flex items-center gap-3 text-sm sm:text-base"><i class="fa-regular fa-circle-question text-catefa-500 text-lg shrink-0"></i> ¿Qué ocurre si algún domingo no podemos asistir por enfermedad?</span>
+                        <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 text-sm shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-5 pl-12 sm:pl-14 text-sm text-slate-600 leading-relaxed">
+                        Solo avisa oportunamente a tu catequista o a la secretaría parroquial. Te compartiremos el tema de la semana para que puedan conversarlo y trabajarlo en familia desde casa.
+                    </div>
+                </div>
+
+                <div class="faq-item bg-pearl-50 rounded-2xl border border-slate-200/70 overflow-hidden transition-colors">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full text-left p-5 sm:p-6 flex justify-between items-center gap-4 font-bold text-catefa-900 hover:text-catefa-600 transition-colors">
+                        <span class="flex items-center gap-3 text-sm sm:text-base"><i class="fa-regular fa-circle-question text-catefa-500 text-lg shrink-0"></i> ¿Cuánto dura toda la preparación para la Primera Comunión?</span>
+                        <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 text-sm shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-5 pl-12 sm:pl-14 text-sm text-slate-600 leading-relaxed">
+                        El camino completo consta de dos años pastorales (1.er Año de Iniciación y 2.º Año de Preparación Sacramental), pensados para que los niños y sus familias vivan cada paso con calma y alegría.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 10: CONTACTO Y UBICACIÓN EN GOOGLE MAPS -->
+    <section id="contacto" class="py-20 sm:py-24 bg-pearl-50 border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-catefa-600 font-extrabold text-xs tracking-[0.16em] uppercase mb-3">
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                    Te Esperamos
+                    <span class="w-6 h-px bg-catefa-400"></span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-catefa-900">Ubicación y Contacto</h2>
+                <p class="text-slate-600 mt-3 text-base">Visítanos en la Parroquia Santuario San Martín de Porres cada domingo por la mañana.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+                <!-- Datos de Contacto -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-soft flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-catefa-50 text-catefa-600 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-church"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-catefa-900">Parroquia Santuario San Martín de Porres</h3>
+                                <p class="text-sm text-slate-600 mt-0.5">Av. Juan XXIII 309, San Martín de Porres, Lima, Perú.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-honey-50 text-honey-600 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-catefa-900">Horario de Catequesis Familiar</h3>
+                                <p class="text-sm text-slate-600 mt-0.5">Domingos de <strong>9:30 AM a 12:00 PM</strong> (Encuentros de 9:30 a 11:00 AM · Misa Familiar de 11:00 AM a 12:00 PM).</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-catefa-900">Secretaría · Sra. Nancy</h3>
+                                <p class="text-sm text-slate-600 mt-0.5">WhatsApp para inscripciones y consultas: <strong>904 312 189</strong></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200/70">
+                        <a href="https://maps.app.goo.gl/8ynPtrLbwD4EnerXA" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center gap-2 bg-catefa-600 hover:bg-catefa-700 text-white font-bold text-sm py-3.5 px-4 rounded-2xl transition-colors">
+                            <i class="fa-solid fa-diamond-turn-right"></i> Cómo llegar
+                        </a>
+                        <a href="https://wa.me/51904312189?text=Hola%20Sra.%20Nancy,%20quisiera%20consultar%20sobre%20la%20Catequesis%20Familiar." target="_blank" rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 px-4 rounded-2xl transition-colors">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Escribir WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa de Google Maps apuntando a la Parroquia Santuario San Martín de Porres -->
+                <div class="lg:col-span-7 bg-white p-2.5 rounded-3xl border border-slate-200/80 shadow-soft min-h-[360px]">
+                    <iframe
+                        title="Mapa Parroquia Santuario San Martín de Porres"
+                        src="https://www.google.com/maps?q=Parroquia+Santuario+San+Martin+de+Porres+Av+Juan+XXIII+309+San+Martin+de+Porres+Lima&output=embed"
+                        class="w-full h-full min-h-[340px] rounded-2xl border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-catefa-950 text-catefa-200 py-12 border-t border-catefa-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <p class="font-serif font-bold text-lg text-white">Catequesis Familiar · Parroquia Santuario San Martín de Porres</p>
+                <p class="text-xs text-catefa-300 mt-1">Av. Juan XXIII 309, San Martín de Porres, Lima · Domingos 9:30 AM – 12:00 PM</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-bold">
+                <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
+                <a href="#sacramento" class="hover:text-white transition-colors">El Sacramento</a>
+                <a href="#inscripciones" class="hover:text-white transition-colors">Inscripciones</a>
+                <a href="#guia-ia" class="hover:text-white transition-colors">Guía IA</a>
+                <a href="#musica" class="hover:text-white transition-colors">Música</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/51904312189?text=Hola%20Sra.%20Nancy,%20deseo%20informaci%C3%B3n%20sobre%20la%20Catequesis%20Familiar."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Escribir por WhatsApp a la Sra. Nancy"
+       class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl flex items-center justify-center text-2xl transition-transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast" class="hidden fixed bottom-24 right-5 z-50 bg-catefa-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-xl border border-catefa-700 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-honey-400"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- MODAL DE ORACIONES -->
+    <div id="prayerModal" class="hidden fixed inset-0 z-50 bg-catefa-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if (event.target === this) closePrayerModal()">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200/80 relative">
+            <button type="button" onclick="closePrayerModal()" aria-label="Cerrar oración" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-pearl-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-catefa-600">Oración en Familia</span>
+            <h3 id="prayerModalTitle" class="text-2xl font-bold font-serif text-catefa-900 mt-1 mb-4"></h3>
+            <div id="prayerModalText" class="clean-scroll text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line max-h-[55vh] overflow-y-auto pr-2"></div>
+            <div class="mt-6 flex items-center justify-end gap-2.5">
+                <button type="button" onclick="copyCurrentPrayer()" class="px-4 py-2.5 rounded-xl bg-catefa-50 hover:bg-catefa-100 text-catefa-700 font-bold text-sm flex items-center gap-1.5">
+                    <i class="fa-regular fa-copy"></i> Copiar
+                </button>
+                <button type="button" onclick="closePrayerModal()" class="px-5 py-2.5 rounded-xl bg-catefa-600 hover:bg-catefa-700 text-white font-bold text-sm">
+                    Amén
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE LETRA DE CANCIÓN -->
+    <div id="songModal" class="hidden fixed inset-0 z-50 bg-catefa-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if (event.target === this) closeSongModal()">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200/80 relative">
+            <button type="button" onclick="closeSongModal()" aria-label="Cerrar letra" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-pearl-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="songModalCategory" class="text-xs font-extrabold uppercase tracking-wider text-honey-600"></span>
+            <h3 id="songModalTitle" class="text-2xl font-bold font-serif text-catefa-900 mt-1 mb-4"></h3>
+            <div id="songModalLyrics" class="clean-scroll text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line max-h-[55vh] overflow-y-auto pr-2"></div>
+            <div class="mt-6 flex items-center justify-end gap-2.5">
+                <button type="button" onclick="copyModalSong()" class="px-4 py-2.5 rounded-xl bg-catefa-50 hover:bg-catefa-100 text-catefa-700 font-bold text-sm flex items-center gap-1.5">
+                    <i class="fa-regular fa-copy"></i> Copiar letra
+                </button>
+                <button type="button" onclick="closeSongModal()" class="px-5 py-2.5 rounded-xl bg-catefa-600 hover:bg-catefa-700 text-white font-bold text-sm">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LIGHTBOX PARA GALERÍA -->
+    <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-catefa-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if (event.target === this) closeLightbox()">
+        <div class="max-w-3xl w-full relative">
+            <button type="button" onclick="closeLightbox()" aria-label="Cerrar imagen" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="bg-white p-2.5 rounded-3xl shadow-2xl overflow-hidden">
+                <img id="lightboxImage" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-2xl bg-pearl-100">
+                <div id="lightboxSvgContainer" class="hidden w-full min-h-[280px] sm:min-h-[340px] rounded-2xl flex items-center justify-center overflow-hidden"></div>
+                <p id="lightboxCaption" class="text-center text-sm sm:text-base font-bold text-catefa-900 font-serif py-3 px-4"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTEGRADO (100% AUTOCONTENIDO Y CON MANEJO DE ERRORES) -->
+    <script>
+        // ============================================================
+        // 1. UTILIDADES GENERALES: TOAST, PORTAPAPELES, MENÚ, PESTAÑAS Y FAQ
+        // ============================================================
+        let toastTimeout = null;
+
+        function showToast(message) {
+            try {
+                const toast = document.getElementById('toast');
+                const toastMsg = document.getElementById('toast-message');
+                if (!toast || !toastMsg) return;
+
+                toastMsg.textContent = message;
+                toast.classList.remove('hidden');
+
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(function () {
+                    toast.classList.add('hidden');
+                }, 3200);
+            } catch (error) {
+                console.error('Error mostrando notificación:', error);
+            }
+        }
+
+        function copyToClipboard(text, successMsg) {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast(successMsg || '¡Copiado al portapapeles!');
+            } catch (error) {
+                console.error('Error al copiar:', error);
+                showToast('No se pudo copiar automáticamente.');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu || !icon) return;
+
+            const isHidden = menu.classList.toggle('hidden');
+            icon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu) menu.classList.add('hidden');
+            if (icon) icon.className = 'fa-solid fa-bars text-lg';
+        }
+
+        function switchYearTab(year) {
+            const btn1 = document.getElementById('tab-btn-1');
+            const btn2 = document.getElementById('tab-btn-2');
+            const panel1 = document.getElementById('tab-panel-1');
+            const panel2 = document.getElementById('tab-panel-2');
+            if (!btn1 || !btn2 || !panel1 || !panel2) return;
+
+            const activeCls = 'px-4 py-2 rounded-xl text-sm font-bold bg-catefa-600 text-white shadow-sm transition-all';
+            const inactiveCls = 'px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-catefa-700 transition-all';
+
+            if (year === 1) {
+                btn1.className = activeCls;
+                btn2.className = inactiveCls;
+                panel1.classList.remove('hidden');
+                panel2.classList.add('hidden');
+            } else {
+                btn1.className = inactiveCls;
+                btn2.className = activeCls;
+                panel1.classList.add('hidden');
+                panel2.classList.remove('hidden');
+            }
+        }
+
+        function toggleFaq(buttonEl) {
+            const item = buttonEl.closest('.faq-item');
+            const answer = buttonEl.nextElementSibling;
+            if (!item || !answer) return;
+
+            const isOpen = item.classList.toggle('faq-open');
+            answer.classList.toggle('hidden', !isOpen);
+        }
+
+        // ============================================================
+        // 2. DEVOCIONARIO FAMILIAR (MODAL DE ORACIONES)
+        // ============================================================
+        const prayersData = {
+            padrenuestro: {
+                title: 'Padre Nuestro',
+                text: 'Padre nuestro, que estás en el cielo,\nsantificado sea tu Nombre;\nvenga a nosotros tu reino;\nhágase tu voluntad en la tierra como en el cielo.\n\nDanos hoy nuestro pan de cada día;\nperdona nuestras ofensas,\ncomo también nosotros perdonamos a los que nos ofenden;\nno nos dejes caer en la tentación,\ny líbranos del mal.\n\nAmén.'
+            },
+            avemaria: {
+                title: 'Ave María',
+                text: 'Dios te salve, María,\nllena eres de gracia,\nel Señor es contigo.\nBendita Tú eres entre todas las mujeres,\ny bendito es el fruto de tu vientre, Jesús.\n\nSanta María, Madre de Dios,\nruega por nosotros, pecadores,\nahora y en la hora de nuestra muerte.\n\nAmén.'
+            },
+            alimentos: {
+                title: 'Bendición de los Alimentos',
+                text: 'Bendícenos, Señor, y bendice estos alimentos que vamos a recibir de tu generosidad.\nGracias por las manos que los prepararon y por la alegría de compartir esta mesa en familia.\nPor Jesucristo, nuestro Señor.\n\nAmén.'
+            },
+            contricion: {
+                title: 'Acto de Contrición',
+                text: 'Jesús, mi Señor y Redentor,\nyo me arrepiento de todos los pecados que he cometido hasta hoy,\ny me pesa de todo corazón,\nporque con ellos ofendí a un Dios tan bueno.\n\nPropongo firmemente no volver a pecar\ny confío en que, por tu infinita misericordia,\nme has de conceder el perdón de mis culpas\ny me has de llevar a la vida eterna.\n\nAmén.'
+            },
+            angel: {
+                title: 'Ángel de la Guarda',
+                text: 'Ángel de mi guarda,\ndulce compañía,\nno me desampares ni de noche ni de día.\n\nNo me dejes solo, que me perdería,\nhasta que me pongas en paz y alegría\ncon todos los santos, Jesús, José y María.\n\nAmén.'
+            },
+            sanmartin: {
+                title: 'Oración a San Martín de Porres',
+                text: 'Querido San Martín de Porres,\nhermano humilde y amigo de todos,\nque serviste con alegría a Jesús en los enfermos, en los pobres y en los trabajos sencillos de cada día:\n\nEnséñanos en nuestra familia a amar con paciencia, a perdonar de corazón y a vivir siempre cerca de Jesús Eucaristía.\nCuida nuestro hogar, bendice a nuestros niños y acompáñanos siempre en nuestro camino hacia Dios.\n\nAmén.'
+            }
+        };
+
+        let activePrayerKey = null;
+
+        function openPrayerModal(key) {
+            const prayer = prayersData[key];
+            if (!prayer) return;
+
+            activePrayerKey = key;
+            document.getElementById('prayerModalTitle').textContent = prayer.title;
+            document.getElementById('prayerModalText').textContent = prayer.text;
+            document.getElementById('prayerModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closePrayerModal() {
+            const modal = document.getElementById('prayerModal');
+            if (modal) modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function copyCurrentPrayer() {
+            const prayer = activePrayerKey ? prayersData[activePrayerKey] : null;
+            if (prayer) {
+                copyToClipboard(`${prayer.title}\n\n${prayer.text}`, '¡Oración copiada!');
+            }
+        }
+
+        // ============================================================
+        // 3. VISOR AMPLIADO DE GALERÍA (LIGHTBOX)
+        // ============================================================
+        function openLightbox(buttonEl) {
+            try {
+                const modal = document.getElementById('lightboxModal');
+                const lbImg = document.getElementById('lightboxImage');
+                const lbSvg = document.getElementById('lightboxSvgContainer');
+                const lbCaption = document.getElementById('lightboxCaption');
+                if (!modal || !lbImg || !lbSvg || !lbCaption) return;
+
+                const caption = buttonEl.getAttribute('data-caption') || '';
+                const img = buttonEl.querySelector('img');
+                const svgFallback = buttonEl.querySelector('.gallery-svg-fallback');
+
+                lbCaption.textContent = caption;
+
+                if (img && !img.classList.contains('hidden')) {
+                    lbImg.src = img.src;
+                    lbImg.alt = caption;
+                    lbImg.classList.remove('hidden');
+                    lbSvg.classList.add('hidden');
+                    lbSvg.innerHTML = '';
+                } else if (svgFallback) {
+                    lbImg.classList.add('hidden');
+                    lbImg.src = '';
+                    lbSvg.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center p-10 text-center bg-gradient-to-br from-catefa-50 via-white to-honey-50">${svgFallback.innerHTML}</div>`;
+                    lbSvg.classList.remove('hidden');
+                }
+
+                modal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } catch (error) {
+                console.error('Error abriendo visor de galería:', error);
+            }
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            if (modal) modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // ============================================================
+        // 4. ASISTENTE CATÓLICO FAMILIAR (100% FUNCIONAL EN GITHUB PAGES)
+        // Motor doctrinal local sin dependencias externas que puedan fallar
+        // ============================================================
+        let currentAiMode = 'padres';
+
+        const catholicKnowledgeBase = [
+            {
+                keywords: ['eucaristia', 'comunion', 'hostia', 'pan', 'vino', 'cuerpo', 'sangre', 'primera comunion', 'altar', 'ayuno eucaristico', 'sagrario', 'transubstanciacion'],
+                padres: 'La Eucaristía es "fuente y culmen de toda la vida cristiana" (CIC § 1324). En la Santa Misa, por la acción del Espíritu Santo y las palabras de Cristo pronunciadas por el sacerdote, el pan y el vino se convierten verdadera, real y sustancialmente en el Cuerpo y la Sangre de Jesús. Para comulgar dignamente debemos estar en gracia de Dios y guardar el ayuno eucarístico (una hora antes de comulgar, salvo agua o medicinas). En casa, ayuden a su hijo a preparar su corazón con un breve silencio antes de la Misa y una oración de gratitud después de recibir a Jesús.',
+                ninos: '¡La Eucaristía es el regalo más bonito que Jesús nos dejó! Aunque nuestros ojos ven un pedacito de pan, en la Misa Jesús viene realmente a quedarse ahí para entrar en tu corazón, abrazarte y darte fuerzas para amar y obedecer con alegría. Cuando comulgues, cierra un momentito los ojos y háblale como a tu mejor amigo.',
+                sources: [
+                    { label: 'Catecismo de la Iglesia Católica (§§ 1322–1419)', url: 'https://www.vatican.va/archive/catechism_sp/p2s2c1a3_sp.html' },
+                    { label: 'Evangelio según San Juan 6, 51', url: 'https://www.vatican.va/archive/ESL0506/_PWI.HTM' }
+                ]
+            },
+            {
+                keywords: ['confesion', 'reconciliacion', 'pecado', 'perdon', 'penitencia', 'miedo', 'confesar', 'examen', 'conciencia', 'arrepentimiento', 'sacerdote'],
+                padres: 'El Sacramento de la Reconciliación (Confesión) es el abrazo misericordioso de Dios Padre que siempre perdona, como en la parábola del Hijo Pródigo (Lc 15). Explique a su hijo que el sacerdote escucha en persona de Cristo, guarda secreto absoluto y nunca regaña ni juzga. Pueden repasar juntos los 5 pasos: 1) Examen de conciencia, 2) Dolor de los pecados, 3) Propósito de enmienda, 4) Decir los pecados al sacerdote y 5) Cumplir la penitencia.',
+                ninos: 'Confesarse es como cuando te manchas jugando y corres a lavarte para sentirte limpio y feliz otra vez. Dios nunca se enoja cuando le cuentas en qué te equivocaste; ¡al contrario, se pone súper contento de verte volver y te regala un abrazo enorme de perdón a través del sacerdote!',
+                sources: [
+                    { label: 'Catecismo: Sacramento de la Penitencia (§§ 1422–1498)', url: 'https://www.vatican.va/archive/catechism_sp/p2s2c2a4_sp.html' },
+                    { label: 'Compendio del Catecismo (§§ 296–312)', url: 'https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html' }
+                ]
+            },
+            {
+                keywords: ['mandamientos', 'ley', 'dios', 'honrar', 'obedecer', 'mentir', 'robar', 'amar al projimo', 'decálogo', 'decalogo', 'reglas'],
+                padres: 'Los Diez Mandamientos no son una lista fría de prohibiciones, sino el camino que Dios nos regala para vivir libres y felices (Ex 20; CIC §§ 2052–2082). Jesús los resumió en dos: amar a Dios sobre todas las cosas y amar al prójimo como a uno mismo. Los tres primeros hablan de nuestra relación con Dios (amarlo, respetar su nombre, santificar los domingos) y los siete siguientes del amor a la familia y al prójimo (honrar a padre y madre, cuidar la vida, ser fieles, honestos, sinceros y generosos).',
+                ninos: 'Los 10 Mandamientos son como las señales de un mapa del tesoro que Dios nos dio para llegar al Cielo y ser felices aquí en la tierra. Todos se resumen en amar mucho a Dios, querer y obedecer a mamá y papá, decir siempre la verdad y tratar con cariño a los demás.',
+                sources: [
+                    { label: 'Catecismo: Los Diez Mandamientos (§§ 2052–2082)', url: 'https://www.vatican.va/archive/catechism_sp/p3s2_sp.html' }
+                ]
+            },
+            {
+                keywords: ['sacramentos', 'siete', '7', 'confirmacion', 'matrimonio', 'orden', 'uncion', 'enfermos', 'iniciacion'],
+                padres: 'Los siete Sacramentos son signos eficaces de la gracia instituidos por Cristo y confiados a la Iglesia (CIC § 1131). Se dividen en tres grupos: Iniciación Cristiana (Bautismo, Confirmación y Eucaristía), Curación (Reconciliación y Unción de los Enfermos) y Servicio a la Comunidad (Orden Sacerdotal y Matrimonio). La Catequesis Familiar prepara a los niños para recibir con fruto la Reconciliación y la Eucaristía.',
+                ninos: 'Los 7 Sacramentos son siete regalos súper especiales que Jesús dejó en su Iglesia para acompañarnos toda la vida: Bautismo, Confirmación, Eucaristía, Confesión, Unción de los Enfermos, Orden Sacerdotal y Matrimonio. ¡En catequesis te estás preparando para dos de los más lindos: la Confesión y la Primera Comunión!',
+                sources: [
+                    { label: 'Catecismo: Los Siete Sacramentos (§§ 1210–1211)', url: 'https://www.vatican.va/archive/catechism_sp/p2s2_sp.html' }
+                ]
+            },
+            {
+                keywords: ['martin', 'porres', 'patrono', 'santuario', 'escoba', 'humildad', 'santo', 'lima', 'peru'],
+                padres: 'San Martín de Porres (Lima, 1579–1639), hermano dominico y patrono de nuestra parroquia, vivió el Evangelio con humildad profunda, caridad hacia los más necesitados y devoción ardiente a Jesús Eucaristía. San Juan XXIII resaltó al canonizarlo su amor sin fronteras, su servicio a los enfermos y su alegría en los trabajos sencillos. Es un ejemplo cercano para enseñar a nuestros hijos que la santidad comienza sirviendo con cariño en el hogar.',
+                ninos: '¡San Martín de Porres fue un santo peruano con un corazón gigante! Ayudaba a los enfermos, compartía comida con los pobres, cuidaba hasta a los animalitos y barría con tanta alegría que ofrecía cada trabajo a Jesús. Él nos enseña que ayudar en casa con amor también nos hace grandes amigos de Dios.',
+                sources: [
+                    { label: 'Homilía de Canonización de San Martín (San Juan XXIII, 1962)', url: 'https://www.vatican.va/content/john-xxiii/es/homilies/1962/documents/hf_j-xxiii_hom_19620506_martin-porres.html' }
+                ]
+            },
+            {
+                keywords: ['rosario', 'maria', 'virgen', 'misterios', 'avemaria', 'madre', 'guadalupe', 'fatima', 'salve'],
+                padres: 'El Santo Rosario es una oración bíblica y contemplativa donde recorremos la vida de Jesús de la mano de la Virgen María a través de los Misterios Gozosos, Luminosos, Dolorosos y Gloriosos. Con niños es ideal comenzar rezando en familia un solo misterio al día (1 Padrenuestro, 10 Avemarías y 1 Gloria), pidiendo antes por las intenciones de la casa y de los abuelitos.',
+                ninos: 'Rezar el Rosario es como mirar un álbum de fotos de la vida de Jesús junto a su Mamá, la Virgen María. Pueden rezar un misterio en familia antes de dormir, regalando cada Avemaría como una flor de cariño para Jesús y María.',
+                sources: [
+                    { label: 'Catecismo: Oración a María (§§ 2673–2679)', url: 'https://www.vatican.va/archive/catechism_sp/p4s1c2a2_sp.html' },
+                    { label: 'Carta Rosarium Virginis Mariae (San Juan Pablo II)', url: 'https://www.vatican.va/content/john-paul-ii/es/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html' }
+                ]
+            },
+            {
+                keywords: ['misa', 'domingo', 'liturgia', 'evangelio', 'homilia', 'participar', 'partes', 'consagracion', 'ofertorio'],
+                padres: 'La Santa Misa dominical es el encuentro central de la semana cristiana (CIC §§ 2174–2188). Consta de dos grandes mesas: la Liturgia de la Palabra (escuchamos a Dios en las lecturas y el Evangelio) y la Liturgia Eucarística (ofrecemos el pan y el vino, celebramos la Consagración y comulgamos). Para que los niños participen con gusto, conviene llegar unos minutos antes, sentarse adelante donde vean el altar y al salir comentar una frase bonita del Evangelio.',
+                ninos: 'Ir a Misa el domingo es ir a la gran fiesta de Jesús con toda tu familia y tus amigos de la parroquia. Tiene dos partes muy especiales: primero escuchamos las historias de Jesús en la Biblia y luego le damos gracias en el altar cuando el pan y el vino se convierten en Jesús.',
+                sources: [
+                    { label: 'Catecismo: El Día del Señor (§§ 2174–2188)', url: 'https://www.vatican.va/archive/catechism_sp/p3s2c1a3_sp.html' },
+                    { label: 'Compendio del Catecismo (§§ 271–294)', url: 'https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html' }
+                ]
+            },
+            {
+                keywords: ['bautismo', 'bautizado', 'bautizar', 'agua', 'padrino', 'padrinos', 'pecado original'],
+                padres: 'El Bautismo es el fundamento de toda la vida cristiana: nos libera del pecado original, nos hace hijos adoptivos de Dios y miembros de la Iglesia (CIC § 1213). Si su hijo aún no ha sido bautizado, puede inscribirse con toda tranquilidad en la Catequesis Familiar; durante el proceso coordinaremos su Bautismo antes de la Primera Comunión. Los padrinos deben ser católicos confirmados, mayores de 16 años y llevar una vida coherente con la fe.',
+                ninos: 'El Bautismo es el día en que Dios te dice "¡Eres mi hijo amado!" y te da la bienvenida a su gran familia. Si todavía no te bautizaste, ¡qué alegría!, porque en la catequesis te prepararemos con mucho cariño para ese día tan especial.',
+                sources: [
+                    { label: 'Catecismo: Sacramento del Bautismo (§§ 1213–1284)', url: 'https://www.vatican.va/archive/catechism_sp/p2s2c1a1_sp.html' }
+                ]
+            },
+            {
+                keywords: ['credo', 'trinidad', 'padre', 'hijo', 'espiritu santo', 'dios uno', 'jesus', 'resurreccion', 'cielo'],
+                padres: 'El Credo resume las verdades fundamentales que profesamos los católicos: creemos en un solo Dios en tres Personas distintas —Padre Creador, Hijo Redentor y Espíritu Santo Santificador— (la Santísima Trinidad, CIC §§ 232–267), en la Iglesia una, santa, católica y apostólica, en el perdón de los pecados y en la vida eterna. Rezar el Credo juntos el domingo fortalece la identidad cristiana de la familia.',
+                ninos: 'Cuando hacemos la señal de la Cruz recordamos el gran misterio de la Santísima Trinidad: hay un solo Dios que es puro amor y tiene tres Personas: Dios Padre que nos creó, Jesús el Hijo que nos salvó y el Espíritu Santo que vive en nuestro corazón para darnos fuerza y alegría.',
+                sources: [
+                    { label: 'Catecismo: La Profesión de la Fe (El Credo)', url: 'https://www.vatican.va/archive/catechism_sp/p1s2_sp.html' }
+                ]
+            },
+            {
+                keywords: ['biblia', 'escritura', 'antiguo testamento', 'nuevo testamento', 'leer', 'palabra de dios', 'parabolas', 'salmos'],
+                padres: 'La Sagrada Biblia es la Palabra de Dios escrita bajo la inspiración del Espíritu Santo (CIC §§ 101–141). Consta de 73 libros (46 del Antiguo Testamento y 27 del Nuevo Testamento). Para acercar a los niños a la Escritura en casa, comiencen leyendo un breve relato del Evangelio (como el Buen Pastor, la multiplicación de los panes o Zaqueo) y pregúntenles: "¿Qué nos dice Jesús hoy?".',
+                ninos: 'La Biblia es la carta de amor más grande que Dios escribió para nosotros. Ahí encontramos historias maravillosas de la creación, de valientes amigos de Dios y sobre todo los Evangelios, que nos cuentan todo lo que Jesús dijo e hizo por amor a ti.',
+                sources: [
+                    { label: 'Catecismo: La Sagrada Escritura (§§ 101–141)', url: 'https://www.vatican.va/archive/catechism_sp/p1s1c2a3_sp.html' },
+                    { label: 'La Sagrada Biblia en línea (Vatican.va)', url: 'https://www.vatican.va/archive/ESL0506/_INDEX.HTM' }
+                ]
+            },
+            {
+                keywords: ['cuaresma', 'semana santa', 'pascua', 'adviento', 'navidad', 'tiempos liturgicos', 'colores', 'viernes santo', 'pentecostes'],
+                padres: 'El Año Litúrgico nos ayuda a recorrer toda la vida de Cristo en familia: Adviento (preparación alegre para Navidad), Navidad (nacimiento de Jesús), Cuaresma (40 días de oración, ayuno y caridad hacia la Semana Santa), Pascua (50 días celebrando la Resurrección hasta Pentecostés) y Tiempo Ordinario (crecimiento diario en el Evangelio). Vivir estos tiempos con pequeños signos en casa, como la corona de Adviento o un altar familiar, marca recuerdos imborrables en los hijos.',
+                ninos: 'Durante el año la Iglesia celebra varias fiestas hermosas de Jesús: en Adviento y Navidad celebramos su nacimiento, en Cuaresma preparamos nuestro corazón con buenas acciones, y en Pascua festejamos con mucha alegría que ¡Jesús resucitó y vive para siempre!',
+                sources: [
+                    { label: 'Catecismo: El Año Litúrgico (§§ 1168–1173)', url: 'https://www.vatican.va/archive/catechism_sp/p2s1c2a1_sp.html' }
+                ]
+            },
+            {
+                keywords: ['orar', 'oracion', 'rezar', 'padrenuestro', 'hablar con dios', 'noche', 'familia', 'casa', 'bendecir', 'mesa', 'angel'],
+                padres: 'Orar es elevar el corazón a Dios para conversar con Él con sencillez y confianza (CIC §§ 2558–2565). En casa funciona muy bien establecer tres hábitos breves: ofrecer el día al despertar, bendecir juntos los alimentos en la mesa y hacer una pequeña oración nocturna dando gracias por una alegría del día y pidiendo perdón si hubo algún disgusto.',
+                ninos: 'Rezar es platicar con Dios igual que platicas con papá o mamá. No hacen falta palabras difíciles: puedes contarle cómo te fue en el colegio, darle gracias por tu familia, rezar el Padrenuestro o el Ángel de la Guarda y decirle "¡Te quiero, Jesús!" antes de dormir.',
+                sources: [
+                    { label: 'Catecismo: La Oración Cristiana (§§ 2558–2565)', url: 'https://www.vatican.va/archive/catechism_sp/p4s1_sp.html' }
+                ]
+            },
+            {
+                keywords: ['inscripcion', 'inscribir', 'horario', 'nancy', 'telefono', 'whatsapp', 'donde', 'direccion', 'requisitos', 'edad', 'cuanto dura'],
+                padres: 'Nuestra Catequesis Familiar se reúne todos los domingos de 9:30 AM a 12:00 PM (encuentros de 9:30 a 11:00 AM y Santa Misa Familiar de 11:00 AM a 12:00 PM) en la Parroquia Santuario San Martín de Porres (Av. Juan XXIII 309, SMP). El proceso dura dos años y para inscribirse solo deben escribir por WhatsApp a nuestra secretaria, la Sra. Nancy, al 904 312 189.',
+                ninos: '¡Te esperamos todos los domingos de 9:30 AM a 12:00 PM en la Parroquia Santuario San Martín de Porres! Dile a papá o a mamá que escriban a la Sra. Nancy al 904 312 189 para apuntarte y venir a cantar, aprender y celebrar la Misa juntos.',
+                sources: [
+                    { label: 'Ver sección de Inscripciones y Requisitos', url: '#inscripciones' },
+                    { label: 'Ver Ubicación en Google Maps', url: 'https://maps.app.goo.gl/8ynPtrLbwD4EnerXA' }
+                ]
+            }
+        ];
+
+        function normalizeText(str) {
+            return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function setAiMode(mode) {
+            currentAiMode = mode === 'ninos' ? 'ninos' : 'padres';
+            const btnPadres = document.getElementById('ai-mode-padres');
+            const btnNinos = document.getElementById('ai-mode-ninos');
+            if (!btnPadres || !btnNinos) return;
+
+            const active = 'px-3.5 py-1.5 rounded-lg bg-white text-catefa-800 shadow-sm transition-all';
+            const inactive = 'px-3.5 py-1.5 rounded-lg text-catefa-100 hover:text-white transition-all';
+
+            btnPadres.className = currentAiMode === 'padres' ? active : inactive;
+            btnNinos.className = currentAiMode === 'ninos' ? active : inactive;
+            showToast(currentAiMode === 'padres' ? 'Modo Padres activado' : 'Modo Niños activado');
+        }
+
+        function findCatholicAnswer(question) {
+            const normalized = normalizeText(question);
+            const tokens = normalized.split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; });
+            let bestMatch = null;
+            let bestScore = 0;
+
+            catholicKnowledgeBase.forEach(function (entry) {
+                let score = 0;
+                entry.keywords.forEach(function (kw) {
+                    const cleanKw = normalizeText(kw);
+                    if (normalized.includes(cleanKw)) {
+                        score += cleanKw.length > 6 ? 3 : 2;
+                    } else if (cleanKw.length >= 5) {
+                        const stem = cleanKw.slice(0, 5);
+                        if (tokens.some(function (t) { return t.startsWith(stem); })) {
+                            score += 1;
+                        }
+                    }
+                });
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMatch = entry;
+                }
+            });
+
+            if (bestMatch && bestScore > 0) {
+                return {
+                    answer: currentAiMode === 'ninos' ? bestMatch.ninos : bestMatch.padres,
+                    sources: bestMatch.sources,
+                    suggestions: []
+                };
+            }
+
+            return {
+                answer: currentAiMode === 'ninos'
+                    ? '¡Qué buena pregunta haces! Jesús siempre se alegra cuando queremos conocerlo más. Puedes conversar esta duda con papá, mamá y tu catequista el domingo, o elegir uno de estos temas para aprender juntos ahora:'
+                    : 'Gracias por tu consulta. Nuestra guía responde sobre la fe católica y la Catequesis Familiar basándose en el Catecismo de la Iglesia Católica y la Sagrada Escritura. Puedes explorar uno de los temas sugeridos abajo, consultar las fuentes oficiales de la Santa Sede o conversarlo con nuestros sacerdotes y catequistas el domingo.',
+                sources: [
+                    { label: 'Catecismo de la Iglesia Católica (Vatican.va)', url: 'https://www.vatican.va/archive/catechism_sp/index_sp.html' },
+                    { label: 'Compendio del Catecismo', url: 'https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html' }
+                ],
+                suggestions: [
+                    '¿Qué es la Eucaristía?',
+                    '¿Cómo explicar la Confesión?',
+                    '¿Cuáles son los 10 Mandamientos?',
+                    '¿Cómo rezar en familia?'
+                ]
+            };
+        }
+
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function appendChatMessage(isUser, text, sources, suggestions) {
+            const container = document.getElementById('ai-chat-messages');
+            if (!container) return;
+
+            const wrapper = document.createElement('div');
+            if (isUser) {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `
+                    <div class="bg-catefa-600 text-white rounded-2xl rounded-tr-none px-4 py-3 text-sm max-w-[85%] shadow-sm">
+                        ${escapeHtml(text)}
+                    </div>`;
+            } else {
+                const modeLabel = currentAiMode === 'ninos' ? 'Para Niños' : 'Para Padres';
+                const suggestionsHtml = (suggestions && suggestions.length)
+                    ? `<div class="pt-2.5 mt-2 flex flex-wrap gap-1.5">
+                        ${suggestions.map(function (q) {
+                            return `<button type="button" onclick="askQuickQuestion('${escapeHtml(q)}')" class="text-[11px] font-bold bg-honey-50 hover:bg-honey-100 text-catefa-800 border border-honey-200/80 px-2.5 py-1 rounded-full transition-colors">${escapeHtml(q)}</button>`;
+                        }).join('')}
+                       </div>`
+                    : '';
+
+                const sourcesHtml = (sources && sources.length)
+                    ? `<div class="pt-2.5 mt-2.5 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        ${sources.map(function (s) {
+                            const isExternal = s.url.startsWith('http');
+                            const targetAttr = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
+                            return `<a href="${s.url}" ${targetAttr} class="inline-flex items-center gap-1 text-[11px] font-bold bg-catefa-50 hover:bg-catefa-100 text-catefa-700 px-2.5 py-1 rounded-lg transition-colors">
+                                <i class="fa-solid fa-book-open text-[10px] text-honey-600"></i> ${escapeHtml(s.label)}
+                            </a>`;
+                        }).join('')}
+                       </div>`
+                    : '';
+
+                wrapper.className = 'flex items-start gap-3';
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-xl bg-catefa-600 text-white flex items-center justify-center text-xs shrink-0 mt-1">
+                        <i class="fa-solid fa-cross"></i>
+                    </div>
+                    <div class="bg-white rounded-2xl rounded-tl-none p-4 border border-slate-200/70 shadow-sm max-w-[90%]">
+                        <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-honey-600 bg-honey-50 px-2 py-0.5 rounded-md mb-1.5">${modeLabel}</span>
+                        <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(text)}</p>
+                        ${suggestionsHtml}
+                        ${sourcesHtml}
+                    </div>`;
+            }
+
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function askQuickQuestion(question) {
+            const input = document.getElementById('ai-user-input');
+            if (input) input.value = question;
+            processAiQuestion(question);
+            if (input) input.value = '';
+        }
+
+        function handleAiSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('ai-user-input');
+            if (!input) return;
+            const q = input.value.trim();
+            if (!q) return;
+            input.value = '';
+            processAiQuestion(q);
+        }
+
+        function processAiQuestion(question) {
+            try {
+                appendChatMessage(true, question, null, null);
+                const result = findCatholicAnswer(question);
+                setTimeout(function () {
+                    appendChatMessage(false, result.answer, result.sources, result.suggestions);
+                }, 220);
+            } catch (error) {
+                console.error('Error en Guía IA:', error);
+            }
+        }
+
+        // ============================================================
+        // 5. REPRODUCTOR DE MÚSICA CATÓLICA FAMILIAR
+        // Cantos católicos reales y tradicionales (musica-1.mp3 .. musica-6.mp3)
+        // ============================================================
+        const catholicTracks = [
+            {
+                file: 'musica-1.mp3',
+                title: 'Bendito, Bendito sea Dios',
+                category: 'Comunión y Adoración',
+                icon: 'fa-solid fa-sun',
+                color: 'from-honey-400 to-honey-600',
+                chords: [[261.63, 329.63, 392.00], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66], [261.63, 329.63, 392.00]],
+                lyrics: 'Bendito, bendito, bendito sea Dios,\nlos ángeles cantan y alaban a Dios. (Bis)\n\nYo creo, Jesús mío, que estás en el altar,\noculto en la Hostia te vengo a adorar. (Bis)\n\nEspero, Jesús mío, en tu suma bondad,\npoder recibirte con fe y caridad. (Bis)\n\nPor el amor al hombre moriste en una cruz,\ny al cáliz bajaste por nuestra salud. (Bis)'
+            },
+            {
+                file: 'musica-2.mp3',
+                title: '¡Oh Buen Jesús!',
+                category: 'Canto Eucarístico · Primera Comunión',
+                icon: 'fa-solid fa-bread-slice',
+                color: 'from-catefa-500 to-catefa-700',
+                chords: [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]],
+                lyrics: '¡Oh buen Jesús! Yo creo firmemente\nque por mi bien estás en el altar,\nque das tu cuerpo y sangre juntamente\nal alma fiel en celestial manjar. (Bis)\n\nIndigno soy, confieso avergonzado,\nde recibir la Santa Comunión;\nJesús, que ves mi nada y mi pecado,\nprepara Tú mi pobre corazón. (Bis)\n\nDulce maná de celestial comida,\ngozo y salud de quien te come bien,\nven sin tardar, mi Dios, mi luz, mi vida,\ndesciende a mí, hasta mi pecho ven. (Bis)'
+            },
+            {
+                file: 'musica-3.mp3',
+                title: 'Cantemos al Amor de los Amores',
+                category: 'Himno Eucarístico Tradicional',
+                icon: 'fa-solid fa-music',
+                color: 'from-catefa-600 to-catefa-900',
+                chords: [[293.66, 369.99, 440.00], [246.94, 293.66, 392.00], [220.00, 277.18, 329.63], [293.66, 369.99, 440.00]],
+                lyrics: 'Cantemos al Amor de los amores,\ncantemos al Señor.\n¡Dios está aquí! Venid, adoradores,\nadoremos a Cristo Redentor.\n\n[Coro]\n¡Gloria a Cristo Jesús!\nCielos y tierra, bendecid al Señor;\nhonor y gloria a Ti, Rey de la gloria,\namor por siempre a Ti, Dios del Amor.\n\nUnamos nuestra voz a los cantares\ndel coro celestial:\n¡Dios está aquí! Al Dios de los altares\nalabemos con gozo angelical.'
+            },
+            {
+                file: 'musica-4.mp3',
+                title: 'Oh María, Madre Mía',
+                category: 'Canto Tradicional a la Virgen María',
+                icon: 'fa-solid fa-star',
+                color: 'from-catefa-400 to-sky-600',
+                chords: [[293.66, 369.99, 440.00], [220.00, 277.18, 329.63], [246.94, 293.66, 369.99], [196.00, 246.94, 293.66]],
+                lyrics: '[Coro]\nOh María, Madre mía,\noh consuelo del mortal,\namparadme y guiadme\na la patria celestial.\n\nCon el ángel de María\nlas grandezas celebrad;\ntransportados de alegría\nsus finezas publicad.\n\nSalve, júbilo del cielo,\ndel Excelso dulce imán;\nsalve, hechizo de este suelo,\ntriunfadora de Satán.'
+            },
+            {
+                file: 'musica-5.mp3',
+                title: 'Salve, Salve, Cantaban, María',
+                category: 'Canto Mariano Tradicional',
+                icon: 'fa-solid fa-heart',
+                color: 'from-amber-400 to-honey-600',
+                chords: [[261.63, 329.63, 392.00], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66], [261.63, 329.63, 392.00]],
+                lyrics: '[Coro]\n¡Salve, salve!, cantaban, María,\nque más pura que Tú sólo Dios;\ny en el cielo una voz repetía:\n¡Más que Tú sólo Dios, sólo Dios!\n\nCon torrentes de luz que te inundan,\nlos arcángeles besan tu pie;\nlas estrellas tu frente circundan,\ny hasta Dios complacido te ve.\n\nPues llamándote pura y sin mancha,\nde rodillas los mundos están,\ny tu espíritu arroba y ensancha\ntanta fe, tanto amor, tanto afán.'
+            },
+            {
+                file: 'musica-6.mp3',
+                title: 'Cerca de Ti, Señor',
+                category: 'Oración y Confianza en Dios',
+                icon: 'fa-solid fa-dove',
+                color: 'from-catefa-500 to-catefa-800',
+                chords: [[293.66, 369.99, 440.00], [196.00, 246.94, 293.66], [220.00, 277.18, 329.63], [293.66, 369.99, 440.00]],
+                lyrics: 'Cerca de Ti, Señor, yo quiero estar,\ntu grande, eterno amor quiero gozar.\nLlena mi pobre ser, limpia mi corazón;\nhazme tu rostro ver en la aflicción.\n\nPasos inciertos doy, el sol se va;\nmas si contigo estoy, no temo ya.\nHimnos de gratitud alegre cantaré,\ny fiel a Ti, Señor, siempre seré.\n\nDía feliz veré creyendo en Ti,\nen que yo habitaré cerca de Ti.\nMi voz alabará tu santo Nombre allí,\ny mi alma gozará cerca de Ti.'
+            }
+        ];
+
+        const playerState = {
+            currentIndex: 0,
+            isPlaying: false,
+            isRepeat: false,
+            volume: 0.85,
+            isMuted: false,
+            usingDemo: false,
+            demoDuration: 24,
+            demoElapsed: 0,
+            demoTimer: null,
+            demoChordStep: 0,
+            audioCtx: null
+        };
+
+        function formatAudioTime(seconds) {
+            if (!isFinite(seconds) || seconds < 0) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function renderMusicPlaylist() {
+            const listEl = document.getElementById('music-playlist');
+            if (!listEl) return;
+
+            listEl.innerHTML = catholicTracks.map(function (track, idx) {
+                const isActive = idx === playerState.currentIndex;
+                const numLabel = `0${idx + 1}`;
+                const activeCard = isActive
+                    ? 'bg-catefa-50/90 border-catefa-300 shadow-sm'
+                    : 'bg-white border-slate-200/70 hover:bg-pearl-50 hover:border-catefa-200';
+
+                return `
+                    <div class="flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl border transition-all ${activeCard}">
+                        <button type="button"
+                                onclick="selectTrack(${idx}, true)"
+                                aria-label="Reproducir ${track.title}"
+                                class="w-11 h-11 rounded-xl bg-gradient-to-br ${track.color} text-white flex items-center justify-center shrink-0 shadow-sm hover:scale-105 transition-transform">
+                            <i class="${isActive && playerState.isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play'} text-sm ${isActive && playerState.isPlaying ? '' : 'ml-0.5'}"></i>
+                        </button>
+                        <button type="button"
+                                onclick="selectTrack(${idx}, true)"
+                                class="flex-1 min-w-0 text-left">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] font-extrabold text-catefa-500">${numLabel}</span>
+                                <span class="font-bold text-sm sm:text-[15px] ${isActive ? 'text-catefa-900' : 'text-slate-800'} truncate">${track.title}</span>
+                            </div>
+                            <span class="block text-xs text-slate-500 truncate mt-0.5">${track.category}</span>
+                        </button>
+                        <button type="button"
+                                onclick="openTrackLyricsModal(${idx})"
+                                class="px-3 py-2 rounded-xl bg-white border border-slate-200/80 text-catefa-700 hover:bg-catefa-600 hover:text-white hover:border-catefa-600 font-bold text-xs transition-colors shrink-0">
+                            Letra
+                        </button>
+                    </div>`;
+            }).join('');
+        }
+
+        function updatePlayerVisuals() {
+            const track = catholicTracks[playerState.currentIndex];
+            const disc = document.getElementById('player-disc');
+            const eq = document.getElementById('player-eq');
+            const playIcon = document.getElementById('player-play-icon');
+            const statusText = document.getElementById('player-status-text');
+
+            document.getElementById('player-title').textContent = track.title;
+            document.getElementById('player-category').textContent = track.category;
+            document.getElementById('player-track-num').textContent = `0${playerState.currentIndex + 1}`;
+            document.getElementById('player-live-lyrics').textContent = track.lyrics;
+
+            const artCore = document.getElementById('player-art-core');
+            const artIcon = document.getElementById('player-art-icon');
+            artCore.className = `w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br ${track.color} text-white flex items-center justify-center text-2xl sm:text-3xl shadow-inner`;
+            artIcon.className = track.icon;
+
+            if (playerState.isPlaying) {
+                disc.classList.remove('spin-paused');
+                eq.classList.remove('eq-paused');
+                playIcon.className = 'fa-solid fa-pause';
+                statusText.textContent = playerState.usingDemo ? 'Melodía de muestra' : 'Sonando ahora';
+            } else {
+                disc.classList.add('spin-paused');
+                eq.classList.add('eq-paused');
+                playIcon.className = 'fa-solid fa-play ml-1';
+                statusText.textContent = 'En pausa';
+            }
+
+            renderMusicPlaylist();
+        }
+
+        function playGentleChord(frequencies) {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!playerState.audioCtx) {
+                    playerState.audioCtx = new AudioContextClass();
+                }
+                if (playerState.audioCtx.state === 'suspended') {
+                    playerState.audioCtx.resume();
+                }
+
+                const ctx = playerState.audioCtx;
+                const now = ctx.currentTime;
+                const vol = playerState.isMuted ? 0 : playerState.volume * 0.08;
+
+                frequencies.forEach(function (freq, i) {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.06);
+
+                    gain.gain.setValueAtTime(0.0001, now + i * 0.06);
+                    gain.gain.exponentialRampToValueAtTime(Math.max(vol, 0.0001), now + i * 0.06 + 0.12);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + i * 0.06);
+                    osc.stop(now + 1.9);
+                });
+            } catch (error) {
+                // Silencioso si el navegador restringe Web Audio
+            }
+        }
+
+        function stopDemoPlayback() {
+            if (playerState.demoTimer) {
+                clearInterval(playerState.demoTimer);
+                playerState.demoTimer = null;
+            }
+        }
+
+        function startDemoPlayback() {
+            stopDemoPlayback();
+            playerState.usingDemo = true;
+            playerState.isPlaying = true;
+            const track = catholicTracks[playerState.currentIndex];
+            document.getElementById('player-duration').textContent = formatAudioTime(playerState.demoDuration);
+
+            playGentleChord(track.chords[playerState.demoChordStep % track.chords.length]);
+            playerState.demoChordStep++;
+
+            playerState.demoTimer = setInterval(function () {
+                playerState.demoElapsed += 0.5;
+                if (Math.floor(playerState.demoElapsed * 2) % 4 === 0) {
+                    playGentleChord(track.chords[playerState.demoChordStep % track.chords.length]);
+                    playerState.demoChordStep++;
+                }
+
+                const pct = Math.min((playerState.demoElapsed / playerState.demoDuration) * 100, 100);
+                document.getElementById('player-progress').value = pct;
+                document.getElementById('player-current-time').textContent = formatAudioTime(playerState.demoElapsed);
+
+                if (playerState.demoElapsed >= playerState.demoDuration) {
+                    stopDemoPlayback();
+                    if (playerState.isRepeat) {
+                        playerState.demoElapsed = 0;
+                        startDemoPlayback();
+                    } else {
+                        nextTrack();
+                    }
+                }
+            }, 500);
+
+            updatePlayerVisuals();
+        }
+
+        function loadTrack(index, autoPlay) {
+            const audio = document.getElementById('catholic-audio');
+            if (!audio) return;
+
+            stopDemoPlayback();
+            audio.pause();
+
+            playerState.currentIndex = (index + catholicTracks.length) % catholicTracks.length;
+            playerState.usingDemo = false;
+            playerState.demoElapsed = 0;
+            playerState.demoChordStep = 0;
+            playerState.isPlaying = false;
+
+            const track = catholicTracks[playerState.currentIndex];
+            audio.src = track.file;
+            audio.volume = playerState.isMuted ? 0 : playerState.volume;
+
+            document.getElementById('player-progress').value = 0;
+            document.getElementById('player-current-time').textContent = '0:00';
+            document.getElementById('player-duration').textContent = '0:00';
+
+            updatePlayerVisuals();
+            if (autoPlay) playCurrentTrack();
+        }
+
+        function selectTrack(index, autoPlay) {
+            if (index === playerState.currentIndex) {
+                togglePlayPause();
+            } else {
+                loadTrack(index, autoPlay);
+            }
+        }
+
+        function playCurrentTrack() {
+            const audio = document.getElementById('catholic-audio');
+            const track = catholicTracks[playerState.currentIndex];
+            if (!audio) return;
+
+            if (playerState.usingDemo) {
+                startDemoPlayback();
+                return;
+            }
+
+            const playPromise = audio.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(function () {
+                    playerState.usingDemo = false;
+                    playerState.isPlaying = true;
+                    updatePlayerVisuals();
+                }).catch(function () {
+                    showToast('Reproduciendo melodía de muestra');
+                    startDemoPlayback();
+                });
+            }
+        }
+
+        function togglePlayPause() {
+            const audio = document.getElementById('catholic-audio');
+            if (!audio) return;
+
+            if (playerState.isPlaying) {
+                if (playerState.usingDemo) {
+                    stopDemoPlayback();
+                } else {
+                    audio.pause();
+                }
+                playerState.isPlaying = false;
+                updatePlayerVisuals();
+            } else {
+                playCurrentTrack();
+            }
+        }
+
+        function nextTrack() {
+            loadTrack(playerState.currentIndex + 1, true);
+        }
+
+        function prevTrack() {
+            loadTrack(playerState.currentIndex - 1, true);
+        }
+
+        function toggleRepeat() {
+            playerState.isRepeat = !playerState.isRepeat;
+            const btn = document.getElementById('player-repeat-btn');
+            if (!btn) return;
+            if (playerState.isRepeat) {
+                btn.className = 'w-10 h-10 rounded-full bg-honey-400 text-catefa-950 flex items-center justify-center transition-colors shadow-sm';
+                showToast('Repetir canto activado');
+            } else {
+                btn.className = 'w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center transition-colors';
+                showToast('Repetir canto desactivado');
+            }
+        }
+
+        function seekTrack(percentValue) {
+            const pct = parseFloat(percentValue) || 0;
+            const audio = document.getElementById('catholic-audio');
+            if (playerState.usingDemo) {
+                playerState.demoElapsed = (pct / 100) * playerState.demoDuration;
+                document.getElementById('player-current-time').textContent = formatAudioTime(playerState.demoElapsed);
+            } else if (audio && isFinite(audio.duration) && audio.duration > 0) {
+                audio.currentTime = (pct / 100) * audio.duration;
+            }
+        }
+
+        function setPlayerVolume(val) {
+            const v = Math.max(0, Math.min(1, parseFloat(val)));
+            playerState.volume = v;
+            playerState.isMuted = v === 0;
+            const audio = document.getElementById('catholic-audio');
+            if (audio) audio.volume = v;
+            updateVolumeIcon();
+        }
+
+        function toggleMute() {
+            playerState.isMuted = !playerState.isMuted;
+            const audio = document.getElementById('catholic-audio');
+            const slider = document.getElementById('player-volume');
+            if (audio) audio.volume = playerState.isMuted ? 0 : playerState.volume;
+            if (slider) slider.value = playerState.isMuted ? 0 : playerState.volume;
+            updateVolumeIcon();
+        }
+
+        function updateVolumeIcon() {
+            const icon = document.getElementById('player-volume-icon');
+            if (!icon) return;
+            if (playerState.isMuted || playerState.volume === 0) {
+                icon.className = 'fa-solid fa-volume-xmark text-sm w-5';
+            } else if (playerState.volume < 0.5) {
+                icon.className = 'fa-solid fa-volume-low text-sm w-5';
+            } else {
+                icon.className = 'fa-solid fa-volume-high text-sm w-5';
+            }
+        }
+
+        let activeModalSong = null;
+
+        function openSongModal(title, category, lyrics) {
+            activeModalSong = { title: title, lyrics: lyrics };
+            document.getElementById('songModalTitle').textContent = title;
+            document.getElementById('songModalCategory').textContent = category;
+            document.getElementById('songModalLyrics').textContent = lyrics;
+            document.getElementById('songModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeSongModal() {
+            const modal = document.getElementById('songModal');
+            if (modal) modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function copyModalSong() {
+            if (activeModalSong) {
+                copyToClipboard(`${activeModalSong.title}\n\n${activeModalSong.lyrics}`, '¡Letra copiada!');
+            }
+        }
+
+        function openTrackLyricsModal(index) {
+            const track = catholicTracks[index];
+            if (track) openSongModal(track.title, track.category, track.lyrics);
+        }
+
+        function openCurrentTrackLyricsModal() {
+            openTrackLyricsModal(playerState.currentIndex);
+        }
+
+        function copyCurrentLyrics() {
+            const track = catholicTracks[playerState.currentIndex];
+            if (track) copyToClipboard(`${track.title}\n\n${track.lyrics}`, '¡Letra copiada!');
+        }
+
+        // Cerrar modales con la tecla Escape
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closePrayerModal();
+                closeSongModal();
+                closeLightbox();
+            }
+        });
+
+        // Inicialización segura al cargar el documento
+        window.addEventListener('DOMContentLoaded', function () {
+            try {
+                const audio = document.getElementById('catholic-audio');
+                if (audio) {
+                    audio.addEventListener('loadedmetadata', function () {
+                        document.getElementById('player-duration').textContent = formatAudioTime(audio.duration);
+                    });
+
+                    audio.addEventListener('timeupdate', function () {
+                        if (!playerState.usingDemo && isFinite(audio.duration) && audio.duration > 0) {
+                            const pct = (audio.currentTime / audio.duration) * 100;
+                            document.getElementById('player-progress').value = pct;
+                            document.getElementById('player-current-time').textContent = formatAudioTime(audio.currentTime);
+                        }
+                    });
+
+                    audio.addEventListener('ended', function () {
+                        if (playerState.isRepeat) {
+                            audio.currentTime = 0;
+                            audio.play();
+                        } else {
+                            nextTrack();
+                        }
+                    });
+                }
+
+                loadTrack(0, false);
+            } catch (error) {
+                console.error('Error iniciando el reproductor:', error);
+            }
+        });
+    </script>
+</body>
+</html>
